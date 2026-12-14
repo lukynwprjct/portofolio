@@ -160,6 +160,40 @@ export function IconImage(p: IconProps) {
   );
 }
 
+export function IconEdit(p: IconProps) {
+  return (
+    <svg {...base} {...p} aria-hidden="true">
+      <path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z" />
+      <path d="m13.5 5.5 3 3" />
+    </svg>
+  );
+}
+
+export function IconUp(p: IconProps) {
+  return (
+    <svg {...base} {...p} aria-hidden="true">
+      <path d="m6 14 6-6 6 6" />
+    </svg>
+  );
+}
+
+export function IconDown(p: IconProps) {
+  return (
+    <svg {...base} {...p} aria-hidden="true">
+      <path d="m6 10 6 6 6-6" />
+    </svg>
+  );
+}
+
+export function IconEye(p: IconProps) {
+  return (
+    <svg {...base} {...p} aria-hidden="true">
+      <path d="M2.8 12S6 5.8 12 5.8 21.2 12 21.2 12 18 18.2 12 18.2 2.8 12 2.8 12Z" />
+      <circle cx="12" cy="12" r="2.8" />
+    </svg>
+  );
+}
+
 export function IconExit(p: IconProps) {
   return (
     <svg {...base} {...p} aria-hidden="true">

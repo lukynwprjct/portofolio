@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { IMG } from "@/portfolio/assets";
 import {
   PROJECTS,
   SEED_COMMENTS,
@@ -7,43 +8,42 @@ import {
   type Project,
 } from "@/portfolio/data";
 import {
+  clearLocalProjects,
+  isLocalContentActive,
+  readLocalProjects,
+  writeLocalProjects,
+} from "@/portfolio/content";
+import {
   IconArrow,
   IconBell,
   IconChat,
   IconClose,
   IconCopy,
+  IconDown,
   IconDownload,
+  IconEdit,
   IconExit,
   IconExternal,
+  IconEye,
   IconFolder,
   IconGear,
-  IconGrid,
-  IconImage,
   IconMenu,
   IconPlus,
   IconReset,
   IconSearch,
   IconShield,
   IconTrash,
+  IconUp,
 } from "./icons";
 import "./admin.css";
 
 const COMMENT_STORE = "luxky-comments-demo";
-const DRAFT_STORE = "luxky-admin-drafts";
-const VERSION = "8.1.0";
-const TODAY = new Date().toLocaleDateString("id-ID", {
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-});
+const VERSION = "8.2.0";
 
-type View = "overview" | "projects" | "comments" | "settings";
-type Draft = Project & { id: string; createdAt: number };
-type Selected = { project: Project; draftId?: string } | null;
+type View = "projects" | "comments" | "settings";
+type Editing = { index: number | null } | null;
 
 const VIEW_LABEL: Record<View, string> = {
-  overview: "Ringkasan",
   projects: "Proyek",
   comments: "Komentar",
   settings: "Pengaturan",
@@ -57,48 +57,40 @@ const BADGE_LABEL: Record<Project["badge"], string> = {
 
 const CATS = Array.from(new Set(PROJECTS.map((p) => p.cat)));
 
-function readJSON<T>(key: string, fallback: T): T {
+const IMAGE_CHOICES = [
+  { label: "Esports", src: IMG.esports },
+  { label: "KOPI LOYO", src: IMG.kopiLoyo },
+  { label: "UMKM", src: IMG.umkm },
+  { label: "3D Printing", src: IMG.print3d },
+  { label: "Radio", src: IMG.radio },
+  { label: "Smart Farming", src: IMG.smartfarm },
+  { label: "Lithophane", src: IMG.lithophane },
+];
+
+const TODAY = new Date().toLocaleDateString("id-ID", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+function readComments(): CommentItem[] {
   try {
-    const raw = localStorage.getItem(key);
-    if (!raw) return fallback;
-    const value = JSON.parse(raw);
-    return (value ?? fallback) as T;
+    const raw = localStorage.getItem(COMMENT_STORE);
+    if (!raw) return SEED_COMMENTS;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : SEED_COMMENTS;
   } catch {
-    return fallback;
+    return SEED_COMMENTS;
   }
 }
 
-function writeJSON(key: string, value: unknown) {
+function writeComments(comments: CommentItem[]) {
   try {
-    localStorage.setItem(key, JSON.stringify(value));
+    localStorage.setItem(COMMENT_STORE, JSON.stringify(comments));
   } catch {
     /* blocked storage only costs the prototype its memory */
   }
-}
-
-function initialComments(): CommentItem[] {
-  const saved = readJSON<CommentItem[] | null>(COMMENT_STORE, null);
-  return Array.isArray(saved) ? saved : SEED_COMMENTS;
-}
-
-function initialDrafts(): Draft[] {
-  const saved = readJSON<Draft[] | null>(DRAFT_STORE, null);
-  if (!Array.isArray(saved)) return [];
-  return saved.filter((d) => d && typeof d.title === "string");
-}
-
-function cleanDraft(d: Draft): Project {
-  return {
-    title: d.title,
-    role: d.role,
-    cat: d.cat,
-    img: d.img,
-    badge: d.badge,
-    desc: d.desc,
-    tech: d.tech,
-    status: d.status,
-    note: d.note,
-  };
 }
 
 /** Esc closes, Tab stays inside, background does not scroll. */
@@ -106,6 +98,7 @@ function useDialog(open: boolean, onClose: () => void) {
   const panel = useRef<HTMLDivElement | null>(null);
   const first = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef(onClose);
+
   useEffect(() => {
     closeRef.current = onClose;
   }, [onClose]);
@@ -151,13 +144,13 @@ function useDialog(open: boolean, onClose: () => void) {
 }
 
 export function AdminApp() {
-  const [view, setView] = useState<View>("overview");
+  const [view, setView] = useState<View>("projects");
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState("all");
-  const [drafts, setDrafts] = useState<Draft[]>(initialDrafts);
-  const [comments, setComments] = useState<CommentItem[]>(initialComments);
-  const [selected, setSelected] = useState<Selected>(null);
-  const [formOpen, setFormOpen] = useState(false);
+  const [projects, setProjects] = useState<Project[]>(() => readLocalProjects() ?? PROJECTS);
+  const [localActive, setLocalActive] = useState<boolean>(() => isLocalContentActive());
+  const [comments, setComments] = useState<CommentItem[]>(readComments);
+  const [editing, setEditing] = useState<Editing>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<number | undefined>(undefined);
@@ -165,43 +158,83 @@ export function AdminApp() {
   const notify = (message: string) => {
     setToast(message);
     window.clearTimeout(toastTimer.current);
-    toastTimer.current = window.setTimeout(() => setToast(null), 2600);
+    toastTimer.current = window.setTimeout(() => setToast(null), 2800);
   };
 
   useEffect(() => () => window.clearTimeout(toastTimer.current), []);
 
-  const allProjects = useMemo<Project[]>(() => [...drafts, ...PROJECTS], [drafts]);
-  const official = PROJECTS.filter((p) => p.badge === "official").length;
-  const withPhoto = PROJECTS.filter((p) => p.img).length;
-  const pending = PROJECTS.filter((p) => p.badge === "draft").length;
-
-  const catCounts = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const p of allProjects) map.set(p.cat, (map.get(p.cat) ?? 0) + 1);
-    return Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
-  }, [allProjects]);
-  const maxCat = Math.max(1, ...catCounts.map(([, n]) => n));
+  const official = projects.filter((p) => p.badge === "official").length;
+  const withPhoto = projects.filter((p) => p.img).length;
+  const draft = projects.filter((p) => p.badge === "draft").length;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return allProjects.filter((p) => {
-      if (cat !== "all" && p.cat !== cat) return false;
-      if (!q) return true;
-      const haystack = [p.title, p.role, p.cat, p.desc, ...p.tech].join(" ").toLowerCase();
-      return haystack.includes(q);
-    });
-  }, [allProjects, cat, query]);
+    return projects
+      .map((project, index) => ({ project, index }))
+      .filter(({ project }) => {
+        if (cat !== "all" && project.cat !== cat) return false;
+        if (!q) return true;
+        const haystack = [
+          project.title,
+          project.role,
+          project.cat,
+          project.desc,
+          project.note,
+          ...project.tech,
+        ]
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(q);
+      });
+  }, [projects, cat, query]);
 
   const go = (next: View) => {
     setView(next);
     setMenuOpen(false);
-    if (next === "comments" || next === "settings") setQuery("");
+    if (next !== "projects") setQuery("");
     window.scrollTo(0, 0);
   };
 
   const changeQuery = (value: string) => {
     setQuery(value);
-    if (value && view !== "projects" && view !== "overview") setView("projects");
+    if (value && view !== "projects") setView("projects");
+  };
+
+  const persist = (next: Project[]) => {
+    const saved = writeLocalProjects(next);
+    setProjects(next);
+    if (saved) setLocalActive(true);
+    else notify("Browser memblokir penyimpanan — perubahan hanya untuk sesi ini");
+  };
+
+  const saveProject = (project: Project, index: number | null) => {
+    const next =
+      index === null
+        ? [...projects, project]
+        : projects.map((p, i) => (i === index ? project : p));
+    persist(next);
+    setEditing(null);
+    notify(index === null ? "Proyek ditambahkan" : "Perubahan disimpan di browser ini");
+  };
+
+  const removeProject = (index: number) => {
+    if (projects.length <= 1) {
+      notify("Minimal satu proyek harus tersisa");
+      return;
+    }
+    if (!window.confirm(`Hapus "${projects[index].title}"?`)) return;
+    persist(projects.filter((_, i) => i !== index));
+    setEditing(null);
+    notify("Proyek dihapus dari salinan lokal");
+  };
+
+  const moveProject = (index: number, direction: -1 | 1) => {
+    const target = index + direction;
+    if (target < 0 || target >= projects.length) return;
+    const next = [...projects];
+    [next[index], next[target]] = [next[target], next[index]];
+    persist(next);
+    notify(direction < 0 ? "Proyek digeser ke atas" : "Proyek digeser ke bawah");
   };
 
   const copy = async (text: string, label: string) => {
@@ -213,11 +246,17 @@ export function AdminApp() {
     }
   };
 
+  const copyDataTs = () =>
+    copy(
+      `export const PROJECTS: Project[] = ${JSON.stringify(projects, null, 2)};\n`,
+      "Isi data.ts",
+    );
+
   const exportJSON = () => {
     const payload = {
       exportedAt: new Date().toISOString(),
-      note: "Draf admin hanya tersimpan di browser ini; data dasar berasal dari data.ts.",
-      projects: [...drafts.map(cleanDraft), ...PROJECTS],
+      note: "Hasil kontrol dari /admin.html. Tempel ke data.ts agar permanen.",
+      projects,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -229,66 +268,29 @@ export function AdminApp() {
     notify("JSON proyek diunduh");
   };
 
+  const resetAll = () => {
+    if (!window.confirm("Buang semua perubahan lokal dan kembali ke data.ts?")) return;
+    clearLocalProjects();
+    setProjects(PROJECTS.slice());
+    setLocalActive(false);
+    setEditing(null);
+    notify("Kembali ke data.ts");
+  };
+
   const removeComment = (index: number) => {
     const next = comments.filter((_, i) => i !== index);
     setComments(next);
-    writeJSON(COMMENT_STORE, next);
+    writeComments(next);
     notify("Komentar dihapus dari perangkat ini");
   };
 
   const resetComments = () => {
     setComments(SEED_COMMENTS);
-    writeJSON(COMMENT_STORE, SEED_COMMENTS);
+    writeComments(SEED_COMMENTS);
     notify("Komentar contoh dipulihkan");
   };
 
-  const removeDraft = (id: string) => {
-    const next = drafts.filter((d) => d.id !== id);
-    setDrafts(next);
-    writeJSON(DRAFT_STORE, next);
-    setSelected(null);
-    notify("Draf lokal dihapus");
-  };
-
-  const saveDraft = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const fd = new FormData(event.currentTarget);
-    const title = String(fd.get("title") ?? "").trim();
-    const role = String(fd.get("role") ?? "").trim();
-    const desc = String(fd.get("desc") ?? "").trim();
-    if (!title || !role || !desc) {
-      notify("Judul, peran, dan deskripsi wajib diisi");
-      return;
-    }
-    const draft: Draft = {
-      id:
-        typeof crypto !== "undefined" && "randomUUID" in crypto
-          ? crypto.randomUUID()
-          : String(Date.now()),
-      createdAt: Date.now(),
-      title,
-      role,
-      desc,
-      cat: String(fd.get("cat") ?? CATS[0]),
-      status: String(fd.get("status") ?? "Draf lokal").trim() || "Draf lokal",
-      note: String(fd.get("note") ?? "").trim(),
-      tech: String(fd.get("tech") ?? "")
-        .split(",")
-        .map((t) => t.trim())
-        .filter(Boolean),
-      badge: "draft",
-      img: null,
-    };
-    const next = [draft, ...drafts];
-    setDrafts(next);
-    writeJSON(DRAFT_STORE, next);
-    setFormOpen(false);
-    notify("Draf baru disimpan di browser ini");
-  };
-
-
-  const draftCount = drafts.length;
-  const draftCountAll = pending + draftCount;
+  const initialProject = editing?.index != null ? (projects[editing.index] ?? null) : null;
 
   return (
     <div className="ad">
@@ -309,17 +311,8 @@ export function AdminApp() {
           </span>
         </div>
 
-        <p className="ad-side-label">Ruang kerja</p>
+        <p className="ad-side-label">Kontrol konten</p>
         <nav className="ad-nav" aria-label="Navigasi admin">
-          <button
-            type="button"
-            className={view === "overview" ? "is-active" : ""}
-            aria-current={view === "overview" ? "page" : undefined}
-            onClick={() => go("overview")}
-          >
-            <IconGrid />
-            Ringkasan
-          </button>
           <button
             type="button"
             className={view === "projects" ? "is-active" : ""}
@@ -328,7 +321,7 @@ export function AdminApp() {
           >
             <IconFolder />
             Proyek
-            <span className="ad-count">{allProjects.length}</span>
+            <span className="ad-count">{projects.length}</span>
           </button>
           <button
             type="button"
@@ -355,7 +348,7 @@ export function AdminApp() {
           <span className="ad-side-card-kicker">Situs publik</span>
           <p>v{VERSION} · GitHub Pages</p>
           <a href="./" target="_blank" rel="noopener noreferrer">
-            Buka portofolio
+            Pratinjau hasil
             <IconArrow />
           </a>
         </div>
@@ -397,11 +390,7 @@ export function AdminApp() {
                 aria-label="Cari proyek"
               />
               {query && (
-                <button
-                  type="button"
-                  aria-label="Bersihkan pencarian"
-                  onClick={() => setQuery("")}
-                >
+                <button type="button" aria-label="Bersihkan pencarian" onClick={() => setQuery("")}>
                   <IconClose />
                 </button>
               )}
@@ -415,228 +404,75 @@ export function AdminApp() {
         </header>
 
         <div className="ad-wrap">
-          {view === "overview" && (
-            <>
-              <section className="ad-hero">
-                <div>
-                  <p className="ad-kicker">Ringkasan · {TODAY}</p>
-                  <h1>
-                    Selamat datang, <em>Luky.</em>
-                  </h1>
-                  <p className="ad-lead">
-                    Semua proyek, komentar, dan tautan portofolio dalam satu tempat. Data
-                    utama dibaca dari <code>data.ts</code>; draf dan komentar tersimpan di
-                    browser ini.
-                  </p>
-                </div>
-                <div className="ad-hero-actions">
-                  <a className="ad-btn ad-btn--dark" href="./" target="_blank" rel="noopener noreferrer">
-                    Lihat situs
-                    <IconExternal />
-                  </a>
-                  <button type="button" className="ad-btn ad-btn--ghost" onClick={exportJSON}>
-                    <IconDownload />
-                    Ekspor JSON
-                  </button>
-                </div>
-              </section>
-
-              <section className="ad-stats" aria-label="Statistik portofolio">
-                <article className="ad-stat">
-                  <span className="ad-stat-ico">
-                    <IconFolder />
-                  </span>
-                  <p>Total proyek</p>
-                  <strong>
-                    {allProjects.length}
-                    {draftCount > 0 && <small>+{draftCount} draf</small>}
-                  </strong>
-                  <span className="ad-stat-sub">
-                    {official} resmi · {PROJECTS.length - official - pending} lokal ·{" "}
-                    {draftCountAll} draf
-                  </span>
-                </article>
-                <article className="ad-stat">
-                  <span className="ad-stat-ico">
-                    <IconShield />
-                  </span>
-                  <p>Proyek resmi</p>
-                  <strong>{official}</strong>
-                  <span className="ad-stat-sub">
-                    {Math.round((official / PROJECTS.length) * 100)}% dari portofolio
-                  </span>
-                </article>
-                <article className="ad-stat">
-                  <span className="ad-stat-ico">
-                    <IconImage />
-                  </span>
-                  <p>Punya foto</p>
-                  <strong>{withPhoto}</strong>
-                  <span className="ad-stat-sub">
-                    {PROJECTS.length - withPhoto} proyek masih tanpa gambar
-                  </span>
-                </article>
-                <article className="ad-stat">
-                  <span className="ad-stat-ico">
-                    <IconChat />
-                  </span>
-                  <p>Perlu konfirmasi</p>
-                  <strong>{pending}</strong>
-                  <span className="ad-stat-sub">menunggu sumber dari pemilik</span>
-                </article>
-              </section>
-
-              <div className="ad-grid">
-                <section className="ad-card ad-table-card">
-                  <header className="ad-card-head">
-                    <div>
-                      <h2>Proyek terbaru</h2>
-                      <p className="ad-card-sub">
-                        {filtered.length} dari {allProjects.length} item
-                      </p>
-                    </div>
-                    <button type="button" className="ad-text-btn" onClick={() => go("projects")}>
-                      Kelola semua
-                      <IconArrow />
-                    </button>
-                  </header>
-                  <ProjectList
-                    projects={filtered.slice(0, 7)}
-                    onSelect={(p) => {
-                      const draft = drafts.find((d) => d.id === (p as Draft).id);
-                      setSelected({ project: p, draftId: draft?.id });
-                    }}
-                  />
-                  {filtered.length === 0 && (
-                    <p className="ad-empty">Tidak ada proyek yang cocok dengan pencarian.</p>
-                  )}
-                </section>
-
-                <aside className="ad-rail">
-                  <section className="ad-card">
-                    <header className="ad-card-head">
-                      <div>
-                        <h2>Sebaran kategori</h2>
-                        <p className="ad-card-sub">Termasuk draf lokal</p>
-                      </div>
-                    </header>
-                    <div className="ad-card-body">
-                      <ul className="ad-cats">
-                        {catCounts.map(([name, n]) => (
-                          <li key={name}>
-                            <span className="ad-cat-top">
-                              <span>{name}</span>
-                              <b>{n}</b>
-                            </span>
-                            <span className="ad-cat-bar" aria-hidden="true">
-                              <i style={{ width: `${(n / maxCat) * 100}%` }} />
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </section>
-
-                  <section className="ad-card">
-                    <header className="ad-card-head">
-                      <div>
-                        <h2>Kesiapan data</h2>
-                        <p className="ad-card-sub">Hanya yang bisa dibuktikan</p>
-                      </div>
-                    </header>
-                    <div className="ad-card-body">
-                      <div className="ad-meter">
-                        <span className="ad-meter-top">
-                          <span>Proyek resmi</span>
-                          <b>
-                            {official}/{PROJECTS.length}
-                          </b>
-                        </span>
-                        <span className="ad-meter-bar" aria-hidden="true">
-                          <i style={{ width: `${(official / PROJECTS.length) * 100}%` }} />
-                        </span>
-                      </div>
-                      <div className="ad-meter">
-                        <span className="ad-meter-top">
-                          <span>Punya foto</span>
-                          <b>
-                            {withPhoto}/{PROJECTS.length}
-                          </b>
-                        </span>
-                        <span className="ad-meter-bar" aria-hidden="true">
-                          <i style={{ width: `${(withPhoto / PROJECTS.length) * 100}%` }} />
-                        </span>
-                      </div>
-                      <p className="ad-honest">
-                        Sertifikat 0 · Penghargaan 0 — belum ada bukti untuk diisi, jadi tetap
-                        kosong.
-                      </p>
-                    </div>
-                  </section>
-
-                  <section className="ad-card">
-                    <header className="ad-card-head">
-                      <div>
-                        <h2>Komentar</h2>
-                        <p className="ad-card-sub">{comments.length} di perangkat ini</p>
-                      </div>
-                      <button type="button" className="ad-text-btn" onClick={() => go("comments")}>
-                        Lihat
-                        <IconArrow />
-                      </button>
-                    </header>
-                    <div className="ad-card-body">
-                      {comments.slice(0, 2).map((c, i) => (
-                        <div className="ad-mini-comment" key={`${c.name}-${i}`}>
-                          <span className="ad-mini-av">{(c.name || "?").charAt(0).toUpperCase()}</span>
-                          <div>
-                            <span className="ad-mini-head">
-                              <strong>{c.name}</strong>
-                              <small>{c.time || "baru"}</small>
-                            </span>
-                            <p>{c.text}</p>
-                          </div>
-                        </div>
-                      ))}
-                      {comments.length === 0 && <p className="ad-empty">Belum ada komentar.</p>}
-                    </div>
-                  </section>
-                </aside>
-              </div>
-            </>
-          )}
-
           {view === "projects" && (
             <>
               <section className="ad-page-head">
                 <div>
-                  <p className="ad-kicker">Koleksi</p>
+                  <p className="ad-kicker">Kontrol konten</p>
                   <h1>Proyek</h1>
                   <p className="ad-lead">
-                    {allProjects.length} item — {official} resmi, {PROJECTS.length - official - pending}{" "}
-                    lokal, {draftCountAll} draf.
+                    Ubah isi, urutkan, ganti foto, atau tambah proyek. Perubahan langsung
+                    dipakai portofolio di browser ini saat dimuat ulang.
                   </p>
                 </div>
                 <div className="ad-hero-actions">
-                  <button type="button" className="ad-btn ad-btn--dark" onClick={() => setFormOpen(true)}>
-                    <IconPlus />
-                    Tambah proyek
-                  </button>
+                  <a className="ad-btn ad-btn--ghost" href="./" target="_blank" rel="noopener noreferrer">
+                    <IconEye />
+                    Pratinjau
+                  </a>
                   <button type="button" className="ad-btn ad-btn--ghost" onClick={exportJSON}>
                     <IconDownload />
                     Ekspor
                   </button>
+                  <button
+                    type="button"
+                    className="ad-btn ad-btn--dark"
+                    onClick={() => setEditing({ index: null })}
+                  >
+                    <IconPlus />
+                    Tambah proyek
+                  </button>
                 </div>
               </section>
 
-              <p className="ad-banner">
+              <p className={`ad-banner ${localActive ? "ad-banner--live" : ""}`}>
                 <IconShield />
                 <span>
-                  Halaman ini memantau data dari <code>data.ts</code>. Proyek baru disimpan
-                  sebagai <strong>draf lokal</strong> di browser ini, belum mengubah situs publik.
-                  Ekspor JSON untuk memindahkannya ke kode.
+                  {localActive ? (
+                    <>
+                      <strong>Salinan lokal aktif.</strong> Perubahan terlihat di browser ini,
+                      tetapi pengunjung lain masih melihat <code>data.ts</code>. Salin hasilnya
+                      untuk dijadikan permanen.
+                    </>
+                  ) : (
+                    <>
+                      Data awal dari <code>data.ts</code>. Edit pertama membuat salinan lokal di
+                      browser ini — data asli tidak langsung berubah.
+                    </>
+                  )}
                 </span>
               </p>
+
+              <div className="ad-summary">
+                <span>
+                  <b>{projects.length}</b> proyek
+                </span>
+                <span>
+                  <b>{official}</b> resmi
+                </span>
+                <span>
+                  <b>{withPhoto}</b> berfoto
+                </span>
+                <span>
+                  <b>{draft}</b> draf
+                </span>
+                {localActive && (
+                  <span className="ad-summary-live">
+                    <i aria-hidden="true" />
+                    mode lokal
+                  </span>
+                )}
+              </div>
 
               <div className="ad-filters">
                 <label className="ad-select">
@@ -650,21 +486,90 @@ export function AdminApp() {
                     ))}
                   </select>
                 </label>
-                <span className="ad-filter-count">{filtered.length} hasil</span>
+                <span className="ad-filter-count">
+                  {filtered.length} dari {projects.length} proyek
+                </span>
+                <button type="button" className="ad-text-btn" onClick={copyDataTs}>
+                  <IconCopy />
+                  Salin data.ts
+                </button>
               </div>
 
               <section className="ad-card">
-                <ProjectList
-                  projects={filtered}
-                  showHeader
-                  onSelect={(p) => {
-                    const draft = drafts.find((d) => d.id === (p as Draft).id);
-                    setSelected({ project: p, draftId: draft?.id });
-                  }}
-                />
+                <header className="ad-card-head">
+                  <div>
+                    <h2>Daftar proyek</h2>
+                    <p className="ad-card-sub">Klik satu baris untuk mengedit isinya.</p>
+                  </div>
+                </header>
+                <ul className="ad-list">
+                  {filtered.map(({ project, index }) => (
+                    <li className="ad-row" key={`${project.title}-${index}`}>
+                      <button
+                        type="button"
+                        className="ad-row-hit"
+                        aria-label={`Edit ${project.title}`}
+                        onClick={() => setEditing({ index })}
+                      >
+                        <span className="ad-thumb">
+                          {project.img ? (
+                            <img src={project.img} alt="" loading="lazy" />
+                          ) : (
+                            <span aria-hidden="true">{project.title.charAt(0)}</span>
+                          )}
+                        </span>
+                        <span className="ad-row-main">
+                          <strong>{project.title}</strong>
+                          <small>{project.role}</small>
+                        </span>
+                        <span className="ad-cat">{project.cat}</span>
+                        <span className={`ad-badge ad-badge--${project.badge}`}>
+                          {BADGE_LABEL[project.badge]}
+                        </span>
+                      </button>
+
+                      <div className="ad-row-actions">
+                        <button
+                          type="button"
+                          className="ad-row-btn ad-reorder"
+                          aria-label={`Naikkan ${project.title}`}
+                          disabled={index === 0}
+                          onClick={() => moveProject(index, -1)}
+                        >
+                          <IconUp />
+                        </button>
+                        <button
+                          type="button"
+                          className="ad-row-btn ad-reorder"
+                          aria-label={`Turunkan ${project.title}`}
+                          disabled={index === projects.length - 1}
+                          onClick={() => moveProject(index, 1)}
+                        >
+                          <IconDown />
+                        </button>
+                        <button
+                          type="button"
+                          className="ad-row-btn"
+                          aria-label={`Edit ${project.title}`}
+                          onClick={() => setEditing({ index })}
+                        >
+                          <IconEdit />
+                        </button>
+                        <button
+                          type="button"
+                          className="ad-row-btn ad-row-btn--danger"
+                          aria-label={`Hapus ${project.title}`}
+                          onClick={() => removeProject(index)}
+                        >
+                          <IconTrash />
+                        </button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
                 {filtered.length === 0 && (
                   <p className="ad-empty ad-empty--big">
-                    Tidak ada proyek yang cocok. Coba kata kunci atau kategori lain.
+                    Tidak ada proyek yang cocok. Ubah kata kunci atau kategori.
                   </p>
                 )}
               </section>
@@ -678,8 +583,8 @@ export function AdminApp() {
                   <p className="ad-kicker">Moderasi</p>
                   <h1>Komentar</h1>
                   <p className="ad-lead">
-                    {comments.length} komentar demo tersimpan di browser ini. Tidak ada yang
-                    dikirim ke server.
+                    {comments.length} komentar demo di perangkat ini. Hapus yang tidak perlu
+                    atau pulihkan contohnya.
                   </p>
                 </div>
                 <div className="ad-hero-actions">
@@ -693,8 +598,8 @@ export function AdminApp() {
               <p className="ad-banner">
                 <IconChat />
                 <span>
-                  Komentar ini hanya ada di perangkatmu. Menghapus di sini tidak menghapus
-                  komentar di browser pengunjung lain.
+                  Komentar hanya ada di browser ini dan tidak dikirim ke server. Menghapus di
+                  sini tidak memengaruhi pengunjung lain.
                 </span>
               </p>
 
@@ -741,13 +646,53 @@ export function AdminApp() {
                   <p className="ad-kicker">Konfigurasi</p>
                   <h1>Pengaturan</h1>
                   <p className="ad-lead">
-                    Identitas, tautan, dan status integrasi. Semua nilai di sini nyata dan
-                    dipakai situs publik.
+                    Identitas, tautan, dan cara membawa hasil kontrol ke situs publik.
                   </p>
                 </div>
               </section>
 
               <div className="ad-settings">
+                <section className="ad-card">
+                  <header className="ad-card-head">
+                    <div>
+                      <h2>Data proyek</h2>
+                      <p className="ad-card-sub">
+                        {localActive ? "Salinan lokal aktif" : "Masih memakai data.ts"}
+                      </p>
+                    </div>
+                  </header>
+                  <div className="ad-card-body">
+                    <div className="ad-data-actions">
+                      <button type="button" className="ad-btn ad-btn--ghost" onClick={copyDataTs}>
+                        <IconCopy />
+                        Salin data.ts
+                      </button>
+                      <button type="button" className="ad-btn ad-btn--ghost" onClick={exportJSON}>
+                        <IconDownload />
+                        Ekspor JSON
+                      </button>
+                      <a
+                        className="ad-btn ad-btn--ghost"
+                        href="./"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <IconEye />
+                        Pratinjau situs
+                      </a>
+                      <button type="button" className="ad-btn ad-btn--danger" onClick={resetAll}>
+                        <IconReset />
+                        Reset ke data.ts
+                      </button>
+                    </div>
+                    <p className="ad-honest">
+                      Agar perubahan dilihat semua orang, isi hasil salinan harus masuk ke{" "}
+                      <code>src/portfolio/data.ts</code> lalu di-commit. Reset hanya menghapus
+                      salinan lokal.
+                    </p>
+                  </div>
+                </section>
+
                 <section className="ad-card">
                   <header className="ad-card-head">
                     <div>
@@ -821,11 +766,10 @@ export function AdminApp() {
                   </header>
                   <div className="ad-card-body">
                     {[
-                      ["Data proyek", "Statis — data.ts", "warn"],
-                      ["Komentar", "localStorage browser", "ok"],
-                      ["Draf admin", "localStorage browser", "ok"],
+                      ["Konten", localActive ? "Salinan lokal" : "data.ts", localActive ? "ok" : "warn"],
+                      ["Pratinjau", "Browser ini", "ok"],
                       ["Login", "Eksternal — login.php", "warn"],
-                      ["Backend / CRUD", "Belum tersambung", "off"],
+                      ["Backend", "Belum tersambung", "off"],
                     ].map(([label, value, tone]) => (
                       <div className="ad-status-row" key={label}>
                         <span>{label}</span>
@@ -833,49 +777,8 @@ export function AdminApp() {
                       </div>
                     ))}
                     <p className="ad-honest">
-                      Halaman ini belum punya autentikasi sendiri dan tidak menyimpan data
-                      sensitif. Jangan dibuka di perangkat bersama.
-                    </p>
-                  </div>
-                </section>
-
-                <section className="ad-card">
-                  <header className="ad-card-head">
-                    <div>
-                      <h2>Data lokal</h2>
-                      <p className="ad-card-sub">Yang bisa dilakukan sekarang</p>
-                    </div>
-                  </header>
-                  <div className="ad-card-body">
-                    <div className="ad-data-actions">
-                      <button type="button" className="ad-btn ad-btn--ghost" onClick={exportJSON}>
-                        <IconDownload />
-                        Ekspor semua proyek
-                      </button>
-                      <button type="button" className="ad-btn ad-btn--ghost" onClick={resetComments}>
-                        <IconReset />
-                        Pulihkan komentar contoh
-                      </button>
-                      {drafts.length > 0 && (
-                        <button
-                          type="button"
-                          className="ad-btn ad-btn--danger"
-                          onClick={() => {
-                            if (!window.confirm("Hapus semua draf lokal? Tindakan ini tidak bisa dibatalkan."))
-                              return;
-                            setDrafts([]);
-                            writeJSON(DRAFT_STORE, []);
-                            notify("Semua draf lokal dihapus");
-                          }}
-                        >
-                          <IconTrash />
-                          Hapus {drafts.length} draf
-                        </button>
-                      )}
-                    </div>
-                    <p className="ad-honest">
-                      Menghapus data situs ini hanya membersihkan penyimpanan browser. Data
-                      asli di <code>data.ts</code> tidak tersentuh.
+                      Belum ada autentikasi. Jangan menyimpan data sensitif di salinan lokal,
+                      dan jangan buka admin di perangkat bersama.
                     </p>
                   </div>
                 </section>
@@ -883,7 +786,7 @@ export function AdminApp() {
 
               <footer className="ad-foot">
                 <span>
-                  Admin · v{VERSION} — {PROJECTS.length} proyek dasar
+                  Admin · v{VERSION} — {projects.length} proyek
                 </span>
                 <a href="./" target="_blank" rel="noopener noreferrer">
                   Kembali ke portofolio
@@ -895,18 +798,14 @@ export function AdminApp() {
         </div>
       </div>
 
-      <ProjectPanel
-        item={selected}
-        onClose={() => setSelected(null)}
-        onDelete={removeDraft}
-        onCopy={(text) => copy(text, "JSON proyek")}
-      />
-
-      {formOpen && (
-        <DraftForm
-          onClose={() => setFormOpen(false)}
-          onSubmit={saveDraft}
+      {editing && (
+        <ProjectForm
+          key={editing.index ?? "new"}
+          initial={initialProject}
           categories={CATS}
+          onClose={() => setEditing(null)}
+          onSubmit={(project) => saveProject(project, editing.index)}
+          onDelete={editing.index != null ? () => removeProject(editing.index as number) : undefined}
         />
       )}
 
@@ -919,174 +818,52 @@ export function AdminApp() {
   );
 }
 
-function ProjectList({
-  projects,
-  onSelect,
-  showHeader = false,
-}: {
-  projects: Project[];
-  onSelect: (p: Project) => void;
-  showHeader?: boolean;
-}) {
-  return (
-    <>
-      {showHeader && (
-        <div className="ad-list-head" aria-hidden="true">
-          <span>Proyek</span>
-          <span>Kategori</span>
-          <span>Status</span>
-          <span>Foto</span>
-        </div>
-      )}
-      <ul className="ad-list">
-        {projects.map((p, i) => (
-          <li key={`${p.title}-${i}`}>
-            <button type="button" className="ad-row" onClick={() => onSelect(p)}>
-              <span className="ad-thumb">
-                {p.img ? (
-                  <img src={p.img} alt="" loading="lazy" />
-                ) : (
-                  <span aria-hidden="true">{p.title.charAt(0)}</span>
-                )}
-              </span>
-              <span className="ad-row-main">
-                <strong>{p.title}</strong>
-                <small>{p.role}</small>
-              </span>
-              <span className="ad-cat">{p.cat}</span>
-              <span className={`ad-badge ad-badge--${p.badge}`}>{BADGE_LABEL[p.badge]}</span>
-              <span className="ad-photo">{p.img ? "Ada" : "—"}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </>
-  );
-}
-
-function ProjectPanel({
-  item,
-  onClose,
-  onDelete,
-  onCopy,
-}: {
-  item: Selected;
-  onClose: () => void;
-  onDelete: (id: string) => void;
-  onCopy: (text: string) => void;
-}) {
-  const { panel, first } = useDialog(!!item, onClose);
-  if (!item) return null;
-  const { project, draftId } = item;
-
-  return (
-    <div
-      className="ad-backdrop"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div
-        className="ad-drawer"
-        ref={panel}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="ad-drawer-title"
-      >
-        <header className="ad-drawer-head">
-          <div>
-            <p className="ad-kicker">Detail proyek</p>
-            <span className={`ad-badge ad-badge--${project.badge}`}>
-              {BADGE_LABEL[project.badge]}
-            </span>
-          </div>
-          <button
-            type="button"
-            className="ad-icon-btn"
-            aria-label="Tutup detail"
-            onClick={onClose}
-            ref={first}
-          >
-            <IconClose />
-          </button>
-        </header>
-
-        <div className={`ad-drawer-media ${project.img ? "" : "is-empty"}`}>
-          {project.img ? (
-            <img src={project.img} alt="" />
-          ) : (
-            <span aria-hidden="true">{project.title.charAt(0)}</span>
-          )}
-        </div>
-
-        <h2 id="ad-drawer-title">{project.title}</h2>
-        <p className="ad-drawer-role">{project.role}</p>
-        <p className="ad-drawer-desc">{project.desc}</p>
-
-        {project.tech.length > 0 && (
-          <div className="ad-tags">
-            {project.tech.map((t) => (
-              <span key={t}>{t}</span>
-            ))}
-          </div>
-        )}
-
-        <dl className="ad-meta">
-          <div>
-            <dt>Kategori</dt>
-            <dd>{project.cat}</dd>
-          </div>
-          <div>
-            <dt>Status</dt>
-            <dd>{project.status}</dd>
-          </div>
-          <div>
-            <dt>Foto</dt>
-            <dd>{project.img ? "Ada" : "Belum ada"}</dd>
-          </div>
-          <div>
-            <dt>Catatan</dt>
-            <dd>{project.note || "—"}</dd>
-          </div>
-        </dl>
-
-        <div className="ad-drawer-actions">
-          <button
-            type="button"
-            className="ad-btn ad-btn--ghost"
-            onClick={() => onCopy(JSON.stringify(project, null, 2))}
-          >
-            <IconCopy />
-            Salin JSON
-          </button>
-          {draftId && (
-            <button
-              type="button"
-              className="ad-btn ad-btn--danger"
-              onClick={() => {
-                if (window.confirm("Hapus draf lokal ini?")) onDelete(draftId);
-              }}
-            >
-              <IconTrash />
-              Hapus draf
-            </button>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function DraftForm({
+function ProjectForm({
+  initial,
+  categories,
   onClose,
   onSubmit,
-  categories,
+  onDelete,
 }: {
-  onClose: () => void;
-  onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
+  initial: Project | null;
   categories: string[];
+  onClose: () => void;
+  onSubmit: (project: Project) => void;
+  onDelete?: () => void;
 }) {
   const { panel, first } = useDialog(true, onClose);
+  const [img, setImg] = useState<string | null>(initial?.img ?? null);
+  const cats = useMemo(
+    () => Array.from(new Set([...categories, ...(initial ? [initial.cat] : [])])),
+    [categories, initial],
+  );
+
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const fd = new FormData(event.currentTarget);
+    const title = String(fd.get("title") ?? "").trim();
+    const role = String(fd.get("role") ?? "").trim();
+    const desc = String(fd.get("desc") ?? "").trim();
+    if (!title || !role || !desc) return;
+    const badgeRaw = String(fd.get("badge") ?? "draft");
+    const badge: Project["badge"] =
+      badgeRaw === "official" || badgeRaw === "local" ? badgeRaw : "draft";
+
+    onSubmit({
+      title,
+      role,
+      desc,
+      cat: String(fd.get("cat") ?? cats[0]),
+      status: String(fd.get("status") ?? "").trim() || "Draf lokal",
+      note: String(fd.get("note") ?? "").trim(),
+      tech: String(fd.get("tech") ?? "")
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean),
+      badge,
+      img,
+    });
+  };
 
   return (
     <div
@@ -1096,7 +873,7 @@ function DraftForm({
       }}
     >
       <div
-        className="ad-modal"
+        className="ad-modal ad-modal--wide"
         ref={panel}
         role="dialog"
         aria-modal="true"
@@ -1104,8 +881,8 @@ function DraftForm({
       >
         <header className="ad-drawer-head">
           <div>
-            <p className="ad-kicker">Draf lokal</p>
-            <h2 id="ad-form-title">Tambah proyek</h2>
+            <p className="ad-kicker">{initial ? "Edit proyek" : "Proyek baru"}</p>
+            <h2 id="ad-form-title">{initial ? initial.title : "Tambah proyek"}</h2>
           </div>
           <button
             type="button"
@@ -1119,24 +896,39 @@ function DraftForm({
         </header>
 
         <p className="ad-form-note">
-          Tersimpan hanya di browser ini. Tidak ada unggahan foto dan tidak ada perubahan
-          pada situs publik sampai JSON-nya dimasukkan ke <code>data.ts</code>.
+          Tersimpan sebagai salinan lokal. Tidak ada unggahan foto — pilih dari foto proyek
+          yang sudah ada. Untuk publik, salin hasilnya ke <code>data.ts</code>.
         </p>
 
-        <form className="ad-form" onSubmit={onSubmit}>
-          <label className="ad-field">
-            <span>Judul proyek *</span>
-            <input name="title" required autoComplete="off" placeholder="mis. Dashboard sensor air" />
-          </label>
-          <label className="ad-field">
-            <span>Peran *</span>
-            <input name="role" required autoComplete="off" placeholder="mis. IoT Developer" />
-          </label>
+        <form className="ad-form" onSubmit={submit}>
+          <div className="ad-form-row">
+            <label className="ad-field">
+              <span>Judul proyek *</span>
+              <input
+                name="title"
+                required
+                autoComplete="off"
+                defaultValue={initial?.title ?? ""}
+                placeholder="mis. Dashboard sensor air"
+              />
+            </label>
+            <label className="ad-field">
+              <span>Peran *</span>
+              <input
+                name="role"
+                required
+                autoComplete="off"
+                defaultValue={initial?.role ?? ""}
+                placeholder="mis. IoT Developer"
+              />
+            </label>
+          </div>
+
           <div className="ad-form-row">
             <label className="ad-field">
               <span>Kategori</span>
-              <select name="cat" defaultValue={categories[0]}>
-                {categories.map((c) => (
+              <select name="cat" defaultValue={initial?.cat ?? cats[0]}>
+                {cats.map((c) => (
                   <option key={c} value={c}>
                     {c}
                   </option>
@@ -1144,34 +936,91 @@ function DraftForm({
               </select>
             </label>
             <label className="ad-field">
-              <span>Status</span>
-              <input name="status" defaultValue="Draf lokal" />
+              <span>Badge</span>
+              <select name="badge" defaultValue={initial?.badge ?? "draft"}>
+                <option value="official">Resmi</option>
+                <option value="local">Lokal</option>
+                <option value="draft">Draf</option>
+              </select>
             </label>
           </div>
+
+          <div className="ad-form-row">
+            <label className="ad-field">
+              <span>Status</span>
+              <input name="status" defaultValue={initial?.status ?? "Draf lokal"} />
+            </label>
+            <label className="ad-field">
+              <span>Teknologi</span>
+              <input
+                name="tech"
+                defaultValue={initial?.tech.join(", ") ?? ""}
+                placeholder="ESP32, MQTT, React"
+              />
+            </label>
+          </div>
+
           <label className="ad-field">
             <span>Deskripsi *</span>
             <textarea
               name="desc"
               required
               rows={4}
+              defaultValue={initial?.desc ?? ""}
               placeholder="Masalah, solusi, dan hasil — hanya yang benar-benar dikerjakan."
             />
           </label>
-          <label className="ad-field">
-            <span>Teknologi</span>
-            <input name="tech" placeholder="ESP32, MQTT, React (pisahkan dengan koma)" />
-          </label>
+
           <label className="ad-field">
             <span>Catatan</span>
-            <textarea name="note" rows={2} placeholder="Batas, sumber, atau hal yang belum terverifikasi." />
+            <textarea
+              name="note"
+              rows={2}
+              defaultValue={initial?.note ?? ""}
+              placeholder="Batas, sumber, atau hal yang belum terverifikasi."
+            />
           </label>
+
+          <div className="ad-field">
+            <span>Foto</span>
+            <div className="ad-image-picker">
+              <button
+                type="button"
+                className={`ad-image-opt ${!img ? "is-selected" : ""}`}
+                aria-pressed={!img}
+                onClick={() => setImg(null)}
+              >
+                <span className="ad-image-none">Tanpa foto</span>
+                <span>Kosong</span>
+              </button>
+              {IMAGE_CHOICES.map((choice) => (
+                <button
+                  key={choice.src}
+                  type="button"
+                  className={`ad-image-opt ${img === choice.src ? "is-selected" : ""}`}
+                  aria-pressed={img === choice.src}
+                  onClick={() => setImg(choice.src)}
+                >
+                  <img src={choice.src} alt="" />
+                  <span>{choice.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="ad-form-actions">
+            {onDelete && (
+              <button type="button" className="ad-btn ad-btn--danger" onClick={onDelete}>
+                <IconTrash />
+                Hapus
+              </button>
+            )}
             <button type="button" className="ad-btn ad-btn--ghost" onClick={onClose}>
               Batal
             </button>
             <button type="submit" className="ad-btn ad-btn--dark">
-              <IconPlus />
-              Simpan draf
+              {initial ? <IconEdit /> : <IconPlus />}
+              {initial ? "Simpan perubahan" : "Tambah proyek"}
             </button>
           </div>
         </form>

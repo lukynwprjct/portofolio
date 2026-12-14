@@ -3,6 +3,30 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/), versi mengikuti
 [SemVer](https://semver.org/lang/id/).
 
+## [8.2.0] — 2026-12-15
+
+### Changed
+- **Admin sekarang benar-benar mengontrol**, bukan memantau. Ringkasan statistik
+  diganti halaman Proyek yang bisa: mengedit semua field, mengganti foto dari
+  aset yang ada, menghapus, menambah, dan menggeser urutan proyek.
+- Perubahan admin disimpan sebagai salinan lokal (`luxky-content-v1`) dan
+  **langsung dipakai portofolio publik di browser yang sama** lewat
+  `applyLocalContent()` sebelum React mount.
+- Tombol "Salin data.ts" / "Ekspor JSON" untuk memindahkan hasil kontrol agar
+  permanen bagi semua pengunjung. Reset mengembalikan data asli.
+- Folder proyek di `?konsep=1` kini **melingkar mengelilingi potret** di atas
+  panggung 3D: tiap folder punya kedalaman depan/belakang dan sedikit menoleh
+  ke arah potret, dengan bahan kaca buram, kilau, dan bayangan lembut. Diambil
+  dari 8 proyek nyata di `data.ts` (7 berfoto + SprayBot). Tombol CTA dan pil
+  navigasi ikut memakai gaya kaca; gerak berlebih tetap mati saat
+  `prefers-reduced-motion`.
+- Halaman admin tetap entry terpisah, `noindex`, dan tidak ditautkan dari situs.
+
+### Notes
+- Salinan lokal tidak mengubah server. Untuk publikasi, salin hasilnya ke
+  `src/portfolio/data.ts` lalu commit/deploy.
+- Belum ada autentikasi.
+
 ## [8.1.0] — 2026-12-14
 
 ### Added

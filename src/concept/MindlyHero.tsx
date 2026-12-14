@@ -1,6 +1,28 @@
-import { useEffect } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { IMG, PORTRAIT_CUTOUT } from "@/portfolio/assets";
+import { PROJECTS } from "@/portfolio/data";
 import "./mindly.css";
+
+/** Folder yang mengorbit potret. Judul, kategori, dan gambarnya diambil dari
+    data.ts — bukan karangan — jadi kalau proyeknya dihapus lewat admin,
+    foldernya ikut hilang. */
+const ORBIT_SOURCE = [
+  { title: "Kepemimpinan dan Manajemen Tim Esports Free Fire", label: "Esports FF" },
+  { title: "Pengelolaan Usaha KOPI LOYO", label: "KOPI LOYO" },
+  { title: "Pengembangan Website UMKM dengan Fitur Layanan Pelanggan", label: "Website UMKM" },
+  { title: "3D Printing & Desain Kustom (Gantungan Kunci & Merchandise)", label: "3D Printing" },
+  { title: "Produksi Radio Vintage & Speaker Bluetooth Kustom", label: "Radio Vintage" },
+  { title: "Sistem Smart Farming & Irigasi Otomatis (ESP32)", label: "Smart Farming" },
+  { title: "LUXKY RC Spray Car (SprayBot)", label: "SprayBot" },
+  { title: "Lithophane 3D from Photo", label: "Lithophane" },
+];
+
+const ORBIT = ORBIT_SOURCE.flatMap(({ title, label }) => {
+  const project = PROJECTS.find((p) => p.title === title);
+  return project
+    ? [{ label, title: project.title, cat: project.cat, img: project.img }]
+    : [];
+});
 
 const WHATSAPP =
   "https://wa.me/6285755970913?text=Halo%20Luky%2C%20saya%20mau%20ngobrol%20soal%20proyek.";
@@ -13,22 +35,22 @@ function Arrow() {
   );
 }
 
-function Spark() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <path
-        d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 function Chat() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
       <path
         d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.9 8.9 0 0 1-3.9-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5Z"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function FolderGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <path
+        d="M3 7.2a2 2 0 0 1 2-2h4.2l2 2H19a2 2 0 0 1 2 2v8.6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7.2Z"
         strokeLinejoin="round"
       />
     </svg>
@@ -45,8 +67,9 @@ function Star() {
 
 /**
  * Design study: the Mindly landing page translated to Luky's portfolio.
- * Light, editorial, floating evidence cards — every claim here comes from
- * data.ts. It lives behind ?konsep=1 so the live v8.0.2 stays untouched.
+ * Light, editorial, and now with a 3D glass orbit around the portrait.
+ * Every folder, label, and category comes from data.ts. It lives behind
+ * ?konsep=1 so the live portfolio stays untouched.
  */
 export default function MindlyHero() {
   useEffect(() => {
@@ -130,48 +153,77 @@ export default function MindlyHero() {
         </div>
 
         <div className="mh-stage">
-          <svg className="mh-wires" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M212 118 C 300 128, 340 158, 424 168" />
-            <path d="M258 336 C 330 332, 372 324, 430 312" />
-            <path d="M788 104 C 710 116, 664 148, 586 158" />
-            <path d="M760 330 C 700 328, 648 322, 588 314" />
-          </svg>
+          <div className="mh-stage-halo" aria-hidden="true" />
 
-          <div className="mh-glass mh-glass--left" aria-hidden="true" />
-          <div className="mh-glass mh-glass--right" aria-hidden="true" />
+          <div className="mh-orbit-3d">
+            <div className="mh-orbit-deck">
+              <svg
+                className="mh-orbit-lines"
+                viewBox="0 0 1000 620"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <ellipse className="mh-ring mh-ring--outer" cx="500" cy="310" rx="356" ry="262" />
+                <ellipse className="mh-ring mh-ring--inner" cx="500" cy="310" rx="258" ry="198" />
+                <circle className="mh-orbit-spark" r="3.4" cx="500" cy="48">
+                  <animateMotion
+                    dur="26s"
+                    repeatCount="indefinite"
+                    path="M500,48 A356,262 0 1,1 499.9,48.01"
+                  />
+                </circle>
+              </svg>
 
-          <article className="mh-float mh-float--a">
-            <span className="mh-ico">
-              <Spark />
-            </span>
-            <h2>15 proyek</h2>
-            <p>Web, IoT, 3D, dan bisnis.</p>
-          </article>
+              <div className="mh-orbit">
+                {ORBIT.map((item, index) => {
+                  const angle = (index / ORBIT.length) * Math.PI * 2 - Math.PI / 2;
+                  const x = 50 + Math.cos(angle) * 35;
+                  const y = 50 + Math.sin(angle) * 40;
+                  const front = Math.sin(angle) > 0.01;
+                  /* Kartu di kiri/kanan diputar sedikit ke arah potret supaya
+                     terasa melingkar, bukan sekadar ditempel di bidang datar. */
+                  const turn = -Math.cos(angle) * 13;
+                  const depth = front ? 26 : -34;
+                  const style = {
+                    left: `${x}%`,
+                    top: `${y}%`,
+                    "--mh-turn": `${turn.toFixed(2)}deg`,
+                    "--mh-depth": `${depth}px`,
+                    "--mh-scale": front ? 1 : 0.92,
+                    zIndex: front ? 3 : 2,
+                  } as CSSProperties;
 
-          <article className="mh-float mh-float--b">
-            <img src={IMG.kopiLoyo} alt="" width="480" height="640" />
-            <div>
-              <h2>KOPI LOYO</h2>
-              <p>Bisnis F&amp;B — owner.</p>
+                  return (
+                    <a
+                      key={item.title}
+                      className={`mh-folder ${front ? "is-front" : "is-back"}`}
+                      style={style}
+                      href="./#work"
+                      aria-label={`${item.title} — ${item.cat}`}
+                    >
+                      <span className="mh-folder-tab" aria-hidden="true" />
+                      <span className="mh-folder-frame">
+                        {item.img ? (
+                          <img src={item.img} alt="" width="160" height="120" loading="lazy" />
+                        ) : (
+                          <span className="mh-folder-empty" aria-hidden="true">
+                            <FolderGlyph />
+                          </span>
+                        )}
+                        <span className="mh-folder-num" aria-hidden="true">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                      </span>
+                      <span className="mh-folder-copy">
+                        <span className="mh-folder-label">{item.label}</span>
+                        <span className="mh-folder-cat">{item.cat}</span>
+                      </span>
+                    </a>
+                  );
+                })}
+              </div>
             </div>
-          </article>
-
-          <article className="mh-float mh-float--c">
-            <img src={IMG.smartfarm} alt="" width="640" height="631" />
-            <div>
-              <h2>Smart farming</h2>
-              <p>ESP32 · 4 zona · live.</p>
-            </div>
-            <span className="mh-live" aria-label="Status: berjalan" />
-          </article>
-
-          <article className="mh-float mh-float--d">
-            <span className="mh-ico mh-ico--star">
-              <Star />
-            </span>
-            <h2>Kapten esports</h2>
-            <p>FFML Nusantara · CSWL.</p>
-          </article>
+          </div>
 
           <figure className={`mh-portrait ${PORTRAIT_CUTOUT ? "is-cutout" : "is-photo"}`}>
             <span className="mh-portrait-chip">Portofolio 2026</span>
@@ -183,23 +235,6 @@ export default function MindlyHero() {
             />
             <figcaption>Luky Irfandi — Web &amp; IoT</figcaption>
           </figure>
-        </div>
-
-        <div className="mh-mobile-cards">
-          <article className="mh-float">
-            <span className="mh-ico">
-              <Spark />
-            </span>
-            <h2>15 proyek</h2>
-            <p>Web, IoT, 3D, dan bisnis.</p>
-          </article>
-          <article className="mh-float">
-            <img src={IMG.smartfarm} alt="" width="640" height="631" />
-            <div>
-              <h2>Smart farming</h2>
-              <p>ESP32 · 4 zona · live.</p>
-            </div>
-          </article>
         </div>
 
         <div className="mh-foot">
@@ -221,7 +256,7 @@ export default function MindlyHero() {
       </section>
 
       <footer className="mh-note">
-        <span>Konsep tampilan · belum menggantikan v8.0.2</span>
+        <span>Konsep tampilan · belum menjadi tampilan utama</span>
         <a href="./">← Kembali ke portofolio aktif</a>
       </footer>
     </main>

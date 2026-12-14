@@ -8,7 +8,8 @@ galeri, komentar demo, WhatsApp, dan tirai PORTOFOLIO.
 
 | Versi | Isi |
 | --- | --- |
-| **8.1.0** (ini) | Admin workspace terpisah + konsep tampilan `?konsep=1` |
+| **8.2.0** (ini) | Admin kontrol penuh (lokal) + folder melingkar di `?konsep=1` |
+| 8.1.0 | Admin workspace terpisah + konsep tampilan `?konsep=1` |
 | 8.0.2 | Film pembuka full-bleed (padding `section` v7 tidak bocor lagi) |
 | 8.0.1 | Perbaikan layar kosong pada film pembuka, ErrorBoundary, meta OG |
 | 8.0.0 | Migrasi v7 → React + film pembuka mode backdrop |
@@ -45,8 +46,12 @@ darinya, jadi bundle publik tetap sama. Isinya: ringkasan data nyata, daftar pro
 dengan pencarian/filter, panel detail, moderasi komentar demo, ekspor JSON, dan draf
 lokal di `localStorage`.
 
-Belum ada autentikasi: login masih eksternal (`login.php`), dan draf lokal tidak
-mengubah situs publik sampai JSON-nya dipindahkan ke `data.ts`.
+Admin bisa mengedit, menambah, menghapus, mengganti foto, dan menggeser urutan
+proyek. Hasilnya disimpan di browser (`luxky-content-v1`) dan langsung dipakai
+situs publik di browser yang sama. Agar berlaku untuk semua pengunjung, salin
+hasilnya ke `src/portfolio/data.ts` lalu commit/deploy.
+
+Belum ada autentikasi: login masih eksternal (`login.php`).
 
 ## Film pembuka
 
