@@ -8,7 +8,8 @@ galeri, komentar demo, WhatsApp, dan tirai PORTOFOLIO.
 
 | Versi | Isi |
 | --- | --- |
-| **8.2.0** (ini) | Admin kontrol penuh (lokal) + folder melingkar di `?konsep=1` |
+| **8.2.1** (ini) | Konsep `?konsep=1` disusun ulang mengikuti referensi orbit hero |
+| 8.2.0 | Admin kontrol penuh (lokal) + folder melingkar di `?konsep=1` |
 | 8.1.0 | Admin workspace terpisah + konsep tampilan `?konsep=1` |
 | 8.0.2 | Film pembuka full-bleed (padding `section` v7 tidak bocor lagi) |
 | 8.0.1 | Perbaikan layar kosong pada film pembuka, ErrorBoundary, meta OG |

@@ -3,6 +3,17 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/), versi mengikuti
 [SemVer](https://semver.org/lang/id/).
 
+## [8.2.1] — 2026-12-15
+
+### Changed
+- Hero `?konsep=1` disusun ulang agar sesuai referensi orbit hero: potret
+  besar di tengah-bawah, cincin kartu kaca 3D melengkung di sekitar kepala,
+  tiga kartu foto (Esports FF, 3D Printing, SprayBot) bercampur kartu teks,
+  plus dua kartu catatan di kiri/kanan dengan garis penghubung melengkung.
+- Cincin miring dengan perspektif 3D dan bergoyang pelan; berhenti saat
+  `prefers-reduced-motion`. Label, kategori, dan foto tetap 8 proyek nyata
+  dari `data.ts`; tidak ada copy atau angka karangan dari referensi.
+
 ## [8.2.0] — 2026-12-15
 
 ### Changed

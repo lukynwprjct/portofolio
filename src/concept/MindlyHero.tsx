@@ -17,10 +17,16 @@ const ORBIT_SOURCE = [
   { title: "Lithophane 3D from Photo", label: "Lithophane" },
 ];
 
-const ORBIT = ORBIT_SOURCE.flatMap(({ title, label }) => {
+const ORBIT = ORBIT_SOURCE.flatMap(({ title, label }, index) => {
   const project = PROJECTS.find((p) => p.title === title);
   return project
-    ? [{ label, title: project.title, cat: project.cat, img: project.img }]
+    ? [{
+        label,
+        title: project.title,
+        cat: project.cat,
+        img: project.img,
+        tile: index === 0 || index === 3 || index === 6,
+      }]
     : [];
 });
 
@@ -57,7 +63,7 @@ function FolderGlyph() {
   );
 }
 
-function Star() {
+function Sparkle() {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="m12 2 2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2Z" />
@@ -66,10 +72,10 @@ function Star() {
 }
 
 /**
- * Design study: the Mindly landing page translated to Luky's portfolio.
- * Light, editorial, and now with a 3D glass orbit around the portrait.
- * Every folder, label, and category comes from data.ts. It lives behind
- * ?konsep=1 so the live portfolio stays untouched.
+ * Design study: orbit hero inspired by floo.design / 21st.dev, rebuilt with
+ * Luky's own projects, copy, and portrait. The project cards form a tilted
+ * glass ring around the portrait; two honest note cards explain the work.
+ * It lives behind ?konsep=1 so the live portfolio stays untouched.
  */
 export default function MindlyHero() {
   useEffect(() => {
@@ -108,10 +114,7 @@ export default function MindlyHero() {
         <div className="mh-badge" aria-hidden="true">
           <svg viewBox="0 0 120 120">
             <defs>
-              <path
-                id="mh-circle"
-                d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"
-              />
+              <path id="mh-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
             </defs>
             <text>
               <textPath href="#mh-circle" startOffset="0">
@@ -155,68 +158,95 @@ export default function MindlyHero() {
         <div className="mh-stage">
           <div className="mh-stage-halo" aria-hidden="true" />
 
+          <svg className="mh-wires" viewBox="0 0 1200 820" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              className="mh-wire mh-wire--left"
+              pathLength="1"
+              d="M214 2 C 264 2 272 128 302 214"
+            />
+            <path
+              className="mh-wire mh-wire--right"
+              pathLength="1"
+              d="M926 16 C 896 16 880 130 860 220"
+            />
+          </svg>
+
+          <a className="mh-note-card mh-note-card--left" href="./#work">
+            <span className="mh-note-icon" aria-hidden="true">
+              <FolderGlyph />
+            </span>
+            <span className="mh-note-kicker">Portofolio</span>
+            <strong>15 proyek nyata</strong>
+            <span className="mh-note-text">Web, IoT, dan hardware — dibangun lalu diuji.</span>
+          </a>
+
+          <a
+            className="mh-note-card mh-note-card--right"
+            href={WHATSAPP}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="mh-note-people" aria-hidden="true">
+              <span className="mh-note-dot" />
+              Malang, ID
+            </span>
+            <strong>Terbuka untuk proyek</strong>
+            <span className="mh-note-text">Web, IoT, dan hardware. Ngobrol dulu, tanpa komitmen.</span>
+          </a>
+
           <div className="mh-orbit-3d">
             <div className="mh-orbit-deck">
-              <svg
-                className="mh-orbit-lines"
-                viewBox="0 0 1000 620"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <ellipse className="mh-ring mh-ring--outer" cx="500" cy="310" rx="356" ry="262" />
-                <ellipse className="mh-ring mh-ring--inner" cx="500" cy="310" rx="258" ry="198" />
-                <circle className="mh-orbit-spark" r="3.4" cx="500" cy="48">
-                  <animateMotion
-                    dur="26s"
-                    repeatCount="indefinite"
-                    path="M500,48 A356,262 0 1,1 499.9,48.01"
-                  />
-                </circle>
-              </svg>
+              <div className="mh-orbit-lines" aria-hidden="true" />
 
               <div className="mh-orbit">
                 {ORBIT.map((item, index) => {
                   const angle = (index / ORBIT.length) * Math.PI * 2 - Math.PI / 2;
-                  const x = 50 + Math.cos(angle) * 35;
-                  const y = 50 + Math.sin(angle) * 40;
-                  const front = Math.sin(angle) > 0.01;
+                  const x = 50 + Math.cos(angle) * 38;
+                  const y = 48 + Math.sin(angle) * 28;
+                  const front = Math.sin(angle) > -0.05;
                   /* Kartu di kiri/kanan diputar sedikit ke arah potret supaya
                      terasa melingkar, bukan sekadar ditempel di bidang datar. */
-                  const turn = -Math.cos(angle) * 13;
-                  const depth = front ? 26 : -34;
+                  const turn = -Math.cos(angle) * 22;
+                  const roll = Math.cos(angle) * 4;
+                  const depth = front ? 30 : -40;
                   const style = {
                     left: `${x}%`,
                     top: `${y}%`,
                     "--mh-turn": `${turn.toFixed(2)}deg`,
+                    "--mh-roll": `${roll.toFixed(2)}deg`,
                     "--mh-depth": `${depth}px`,
-                    "--mh-scale": front ? 1 : 0.92,
+                    "--mh-scale": front ? 1 : 0.94,
                     zIndex: front ? 3 : 2,
                   } as CSSProperties;
 
                   return (
                     <a
                       key={item.title}
-                      className={`mh-folder ${front ? "is-front" : "is-back"}`}
+                      className={`mh-folder ${item.tile ? "is-tile" : "is-note"} ${
+                        front ? "is-front" : "is-back"
+                      }`}
                       style={style}
                       href="./#work"
                       aria-label={`${item.title} — ${item.cat}`}
                     >
                       <span className="mh-folder-tab" aria-hidden="true" />
-                      <span className="mh-folder-frame">
+                      <span className="mh-folder-inner">
                         {item.img ? (
-                          <img src={item.img} alt="" width="160" height="120" loading="lazy" />
+                          <span className="mh-folder-thumb" aria-hidden="true">
+                            <img src={item.img} alt="" width="96" height="96" loading="lazy" />
+                          </span>
                         ) : (
-                          <span className="mh-folder-empty" aria-hidden="true">
+                          <span className="mh-folder-glyph" aria-hidden="true">
                             <FolderGlyph />
                           </span>
                         )}
+                        <span className="mh-folder-copy">
+                          <span className="mh-folder-cat">{item.cat}</span>
+                          <span className="mh-folder-label">{item.label}</span>
+                        </span>
                         <span className="mh-folder-num" aria-hidden="true">
                           {String(index + 1).padStart(2, "0")}
                         </span>
-                      </span>
-                      <span className="mh-folder-copy">
-                        <span className="mh-folder-label">{item.label}</span>
-                        <span className="mh-folder-cat">{item.cat}</span>
                       </span>
                     </a>
                   );
@@ -231,7 +261,7 @@ export default function MindlyHero() {
               src={PORTRAIT_CUTOUT ?? IMG.portraitCard}
               alt="Luky Irfandi"
               width={PORTRAIT_CUTOUT ? undefined : 480}
-              height={PORTRAIT_CUTOUT ? undefined : 480}
+              height={PORTRAIT_CUTOUT ? undefined : 640}
             />
             <figcaption>Luky Irfandi — Web &amp; IoT</figcaption>
           </figure>
@@ -247,7 +277,7 @@ export default function MindlyHero() {
             </ul>
           </div>
           <p className="mh-quote">
-            <Star />
+            <Sparkle />
             Sedikit teori.
             <br />
             Banyak bukti.
