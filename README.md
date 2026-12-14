@@ -8,7 +8,8 @@ galeri, komentar demo, WhatsApp, dan tirai PORTOFOLIO.
 
 | Versi | Isi |
 | --- | --- |
-| **8.0.2** (ini) | Film pembuka full-bleed (padding `section` v7 tidak bocor lagi) |
+| **8.1.0** (ini) | Admin workspace terpisah + konsep tampilan `?konsep=1` |
+| 8.0.2 | Film pembuka full-bleed (padding `section` v7 tidak bocor lagi) |
 | 8.0.1 | Perbaikan layar kosong pada film pembuka, ErrorBoundary, meta OG |
 | 8.0.0 | Migrasi v7 → React + film pembuka mode backdrop |
 | 7.0.0 | Versi HTML tunggal (sumber desain) |
@@ -28,12 +29,26 @@ npm run lint      # oxlint
 `base: "./"` di `vite.config.ts`, jadi `dist/` bisa dibuka dari subfolder,
 bukan hanya dari akar domain.
 
-## Dua halaman
+## Halaman
 
 | URL | Isi |
 | --- | --- |
 | `/` | Portofolio lengkap, dibuka film + hero asli |
 | `/?film=1` | Demo `stone-house-scroll-hero` utuh dari 21st.dev |
+| `/?konsep=1` | Studi tampilan terang (Mindly) — belum final |
+| `/admin.html` | Admin workspace, entry terpisah, `noindex` |
+
+## Admin
+
+`admin.html` adalah entry Vite sendiri. Portofolio publik tidak mengimpor apa pun
+darinya, jadi bundle publik tetap sama. Isinya: ringkasan data nyata, daftar proyek
+dengan pencarian/filter, panel detail, moderasi komentar demo, ekspor JSON, dan draf
+lokal di `localStorage`.
+
+Belum ada autentikasi: login masih eksternal (`login.php`), dan draf lokal tidak
+mengubah situs publik sampai JSON-nya dipindahkan ke `data.ts`.
+
+## Film pembuka
 
 Film dipakai sebagai pembuka lewat `mode="backdrop"`: kamera, grain, dan
 handover-nya tetap, tetapi tidak satu pun teks fiktif komponen itu

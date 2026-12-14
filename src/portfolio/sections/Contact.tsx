@@ -10,7 +10,7 @@ export function Contact() {
   const [comments, setComments] = useState<CommentItem[]>(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORE) || "null");
-      if (Array.isArray(saved) && saved.length) return saved;
+      if (Array.isArray(saved)) return saved;
     } catch {
       /* corrupt or absent storage falls back to the seed */
     }

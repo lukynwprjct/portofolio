@@ -3,6 +3,30 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/), versi mengikuti
 [SemVer](https://semver.org/lang/id/).
 
+## [8.1.0] — 2026-12-14
+
+### Added
+- **Admin workspace di `/admin.html`** — entry Vite terpisah, jadi tidak ikut dimuat
+  oleh portofolio publik dan tidak menambah bundle-nya. Berisi Ringkasan, Proyek,
+  Komentar, dan Pengaturan.
+- Statistik nyata dari `data.ts` (15 proyek, 6 resmi, 7 berfoto, 3 perlu konfirmasi),
+  sebaran kategori, dan indikator kesiapan data.
+- Pencarian + filter kategori, panel detail proyek, salin JSON, ekspor seluruh data,
+  moderasi komentar demo, dan formulir **draf lokal** (tersimpan di `localStorage`,
+  belum mengubah situs publik).
+- `?konsep=1` — studi tampilan terang/editorial sebagai percobaan, dimuat malas
+  (`lazy`) sehingga tidak membebani halaman utama. Slot `portrait-cutout.png`
+  disiapkan untuk potret tanpa latar.
+- Halaman admin memakai `noindex, nofollow` dan tidak ditautkan dari portofolio.
+
+### Changed
+- Komentar demo yang kosong (`[]`) sekarang dihormati; sebelumnya daftar contoh
+  muncul lagi setelah semua komentar dihapus.
+
+### Notes
+- Admin belum punya autentikasi sendiri. Login masih mengarah ke `login.php` eksternal.
+  Jangan menyimpan data sensitif di draf lokal.
+
 ## [8.0.2] — 2026-12-14
 
 ### Fixed
