@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portofolio Luky Irfandi — Siswa SIJA SMKN 11 Malang, Web Developer &amp; IoT Engineer.">
+<title>Luky Irfandi — Portofolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#040a14; --navy2:#091324; --navy3:#0f1d35;
+    --accent:#2563eb; --accent2:#1d4ed8; --accent-soft:rgba(37,99,235,.14);
+    --ink:#f1f5ff; --muted:#94a3b8; --line:rgba(255,255,255,.1); --line2:rgba(255,255,255,.18);
+    --paper:#ffffff; --paper2:#f8fafc; --inkL:#0f172a; --mutedL:#64748b; --lineL:rgba(15,23,42,.09);
+    --max:1160px; --ease:cubic-bezier(.22,1,.36,1); --r-btn:10px; --r-card:18px;
+    --contour-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.1'%3E%3Cpath d='M-10 60 C 60 20 115 95 180 55 S 280 25 330 70'/%3E%3Cpath d='M-10 125 C 75 88 105 165 185 128 S 285 95 330 142'/%3E%3Cpath d='M-10 192 C 55 228 125 170 198 210 S 285 240 330 200'/%3E%3Cpath d='M-10 258 C 78 236 125 285 210 255 S 290 228 330 268'/%3E%3C/g%3E%3C/svg%3E");
+    --contour-light:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%230f172a' stroke-width='1.1'%3E%3Cpath d='M-10 60 C 60 20 115 95 180 55 S 280 25 330 70'/%3E%3Cpath d='M-10 125 C 75 88 105 165 185 128 S 285 95 330 142'/%3E%3Cpath d='M-10 192 C 55 228 125 170 198 210 S 285 240 330 200'/%3E%3Cpath d='M-10 258 C 78 236 125 285 210 255 S 290 228 330 268'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:96px;overflow-x:hidden;background:var(--navy)}
+  body{margin:0;background:var(--navy);color:var(--ink);font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.6;overflow-x:hidden;overflow-x:clip;max-width:100vw;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent);color:#fff}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+  a,button,input,textarea{touch-action:manipulation}
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  img{max-width:100%;display:block}
+
+  /* progress */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:220;transition:width .1s linear}
+
+  /* ===== NAV (4 menu + maskot + adaptif gelap/terang) ===== */
+  .nav-wrap{position:fixed;top:24px;left:0;right:0;z-index:160;display:flex;justify-content:center;align-items:center;gap:8px;padding:0 12px;pointer-events:none}
+  .nav{
+    position:relative;display:inline-flex;align-items:center;gap:4px;padding:6px;border-radius:999px;
+    background:rgba(7,14,28,.76);border:1px solid rgba(255,255,255,.14);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    box-shadow:0 14px 36px rgba(0,0,0,.42);pointer-events:auto;
+    transition:background .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease);
+    max-width:100%;
+  }
+  .nav.on-light{
+    background:rgba(255,255,255,.88);border-color:rgba(15,23,42,.1);
+    box-shadow:0 12px 32px rgba(15,23,42,.12);
+  }
+  .nav-links{display:flex;align-items:center;gap:4px;position:relative;z-index:1}
+  .nav-links a{
+    position:relative;display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;padding:0 18px;border-radius:999px;font-size:.86rem;font-weight:700;
+    color:rgba(241,245,255,.78);transition:color .24s,background .24s;white-space:nowrap;
+  }
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .nav.on-light .nav-links a{color:#334155}
+  .nav.on-light .nav-links a:hover{color:#0f172a;background:rgba(15,23,42,.06)}
+  .nav-links a.active,.nav.on-light .nav-links a.active{
+    color:#fff;background:var(--accent);box-shadow:0 6px 18px rgba(37,99,235,.4);
+  }
+
+  /* Maskot indikator di atas item aktif */
+  .nav-mascot{
+    position:absolute;top:-22px;left:0;width:24px;height:24px;border-radius:50%;
+    background:#ffffff;border:2px solid #0f172a;
+    box-shadow:0 4px 12px rgba(0,0,0,.35);
+    display:flex;align-items:center;justify-content:center;gap:3px;
+    pointer-events:none;z-index:3;
+    transform:translate3d(var(--mx-pos,28px),0,0);
+    transition:transform .38s var(--ease),opacity .25s;
+  }
+  .nav-mascot::after{
+    content:"";position:absolute;bottom:-5px;left:50%;width:7px;height:7px;
+    background:#ffffff;border-right:2px solid #0f172a;border-bottom:2px solid #0f172a;
+    transform:translateX(-50%) rotate(45deg);
+  }
+  .nav-mascot span{width:3.5px;height:4.5px;border-radius:99px;background:#0f172a;display:block;animation:blink 4.5s infinite}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.15)}}
+
+  /* Akses Admin kecil khusus mobile */
+  .nav-admin-mob{
+    display:none;width:44px;height:44px;border-radius:999px;flex:none;
+    align-items:center;justify-content:center;pointer-events:auto;
+    background:rgba(7,14,28,.76);border:1px solid rgba(255,255,255,.14);color:rgba(241,245,255,.82);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 10px 28px rgba(0,0,0,.35);transition:.25s;
+  }
+  .nav.on-light + .nav-admin-mob{
+    background:rgba(255,255,255,.9);border-color:rgba(15,23,42,.1);color:#334155;
+    box-shadow:0 10px 24px rgba(15,23,42,.12);
+  }
+  .nav-admin-mob svg{width:17px;height:17px}
+
+  /* ===== BUTTONS (rounded-rectangle ~10px) ===== */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:44px;padding:11px 22px;border-radius:var(--r-btn);
+    font-weight:700;font-size:.88rem;border:1px solid transparent;
+    transition:transform .22s var(--ease),box-shadow .22s,background .22s,border-color .22s;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn svg{width:17px;height:17px;flex:none}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 26px rgba(37,99,235,.36)}
+  .btn-primary:hover{background:var(--accent2);box-shadow:0 14px 32px rgba(37,99,235,.48)}
+  .btn-ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22);color:#fff}
+  .btn-ghost:hover{border-color:#60a5fa;background:rgba(37,99,235,.16)}
+  .btn-full{width:100%}
+
+  /* ===== SECTION BASE ===== */
+  section{position:relative;padding:96px 22px}
+  .container{width:100%;max-width:var(--max);margin:0 auto;position:relative;z-index:1}
+  .about3>*,.journey>*,.bento-grid>*,.skill-grid>*,.p-card,.t-item,.comment-item,.modal-box{min-width:0;overflow-wrap:anywhere}
+  .band-dark{background:var(--navy);color:var(--ink)}
+  .band-dark::before{content:"";position:absolute;inset:0;background-image:var(--contour-dark);background-size:320px 320px;opacity:.055;pointer-events:none;z-index:0}
+  .band-light{background:var(--paper);color:var(--inkL)}
+  .band-light::before{content:"";position:absolute;inset:0;background-image:var(--contour-light);background-size:320px 320px;opacity:.055;pointer-events:none;z-index:0}
+  .band-soft{background:var(--paper2);color:var(--inkL)}
+  .band-soft::before{content:"";position:absolute;inset:0;background-image:var(--contour-light);background-size:320px 320px;opacity:.055;pointer-events:none;z-index:0}
+
+  .sec-title{text-align:center;margin:0 auto 48px;max-width:680px}
+  .sec-title h2{font-size:clamp(1.9rem,4.6vw,2.85rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 10px;font-weight:800}
+  .sec-title p{margin:0;font-size:.96rem;color:var(--muted)}
+  .band-light .sec-title p,.band-soft .sec-title p{color:var(--mutedL)}
+
+  .reveal{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  html.js-anim .reveal{opacity:0;transform:translateY(24px)}
+  html.js-anim .reveal.in{opacity:1;transform:none}
+
+  /* ===== HERO (Lanskap Sinematik + Depth Layering) ===== */
+  #home{
+    position:relative;width:100%;min-height:100svh;display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:126px 22px 72px;overflow:hidden;overflow:clip;background:var(--navy);
+  }
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;width:100%;height:100%;
+    background-image:url('assets/hero-landscape.jpg');
+    background-size:cover;background-position:center 42%;
+    filter:brightness(.86) contrast(1.06);
+    transform:translate3d(0,0,0) scale(1.06);
+    animation:heroZoom 22s ease-in-out infinite alternate;
+    will-change:transform;
+  }
+  @keyframes heroZoom{from{transform:scale(1.04)}to{transform:scale(1.13)}}
+  .hero-shade{
+    position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,rgba(4,10,20,.55) 0%,rgba(4,10,20,.28) 42%,rgba(4,10,20,.84) 85%,var(--navy) 100%);
+  }
+  /* Layer kedalaman bukit/pohon SVG untuk depth layering di depan sebagian bawah teks */
+  .hero-fg-depth{
+    position:absolute;left:0;right:0;bottom:0;height:44%;z-index:3;pointer-events:none;
+    background:linear-gradient(180deg,transparent 0%,rgba(4,10,20,.45) 45%,var(--navy) 100%);
+  }
+  .hero-ridge{
+    position:absolute;left:-4%;right:-4%;bottom:-2px;height:clamp(110px,22vw,210px);z-index:3;pointer-events:none;
+    background:var(--navy);
+    clip-path:polygon(0 58%,14% 38%,28% 55%,44% 26%,58% 48%,76% 24%,90% 45%,100% 34%,100% 100%,0 100%);
+    opacity:.72;
+  }
+  .hero-inner{position:relative;z-index:2;max-width:980px;width:100%;margin-top:-24px}
+  .hero-inner h1{
+    font-size:clamp(2.55rem,9.2vw,6.2rem);line-height:.95;letter-spacing:-.045em;font-weight:800;
+    margin:0;color:#fff;text-transform:uppercase;
+    text-shadow:0 16px 48px rgba(0,0,0,.55);
+  }
+  .hero-inner h1 .line2{display:block;color:rgba(255,255,255,.94)}
+  .hero-meta{
+    position:relative;z-index:4;margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:18px;
+  }
+  .hero-ident{
+    margin:0;font-size:clamp(.9rem,2vw,1.04rem);font-weight:600;color:#dbeafe;
+    letter-spacing:.01em;text-shadow:0 2px 14px rgba(0,0,0,.6);
+  }
+  .hero-ident strong{color:#fff;font-weight:800}
+  .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  /* ===== ABOUT ME (3 Kolom + Foto Cutout Fade + Reveal Duotone/Blueprint) ===== */
+  #about{padding-top:96px}
+  .about3{display:grid;grid-template-columns:1fr .92fr 1fr;gap:40px;align-items:center}
+  .about-left h3{font-size:clamp(2rem,4.2vw,3rem);line-height:1.04;letter-spacing:-.035em;margin:0 0 12px;font-weight:800}
+  .about-left h3 .blue{display:block;color:#3b82f6;font-size:.76em;margin-bottom:4px}
+  .about-role{margin:0 0 24px;color:var(--muted);font-size:.94rem;line-height:1.65}
+
+  .about-portrait{
+    position:relative;max-width:340px;width:100%;margin:0 auto;aspect-ratio:4/5;
+    -webkit-mask-image:radial-gradient(ellipse 76% 82% at 50% 42%, #000 58%, transparent 100%);
+    mask-image:radial-gradient(ellipse 76% 82% at 50% 42%, #000 58%, transparent 100%);
+    cursor:pointer;
+  }
+  .about-portrait::after{
+    content:"";position:absolute;inset:auto 0 0 0;height:36%;pointer-events:none;z-index:3;
+    background:linear-gradient(180deg,transparent,var(--navy));
+  }
+  .about-portrait img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+  .about-portrait .portrait-alt{
+    position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+    filter:grayscale(1) contrast(1.38) sepia(1) hue-rotate(192deg) saturate(2.2) brightness(.98);
+    -webkit-clip-path:circle(0px at var(--ax,50%) var(--ay,45%));
+    clip-path:circle(0px at var(--ax,50%) var(--ay,45%));
+    transition:opacity .25s ease,-webkit-clip-path .18s ease-out,clip-path .18s ease-out;
+  }
+  .about-portrait.reveal-active .portrait-alt{
+    opacity:.96;
+    -webkit-clip-path:circle(92px at var(--ax,50%) var(--ay,45%));
+    clip-path:circle(92px at var(--ax,50%) var(--ay,45%));
+  }
+  .about-portrait-hint{
+    text-align:center;margin-top:8px;font-size:.72rem;color:var(--muted);letter-spacing:.04em;opacity:.75;
+  }
+
+  .about-right p{color:#cbd5e1;font-size:.98rem;line-height:1.82;margin:0 0 26px}
+
+  /* ===== EDUCATION & EXPERIENCE (2 Kolom, Nomor Bulat, Ikon Kiri, Badge Tahun Kanan) ===== */
+  .journey{display:grid;grid-template-columns:1fr 1fr;gap:42px}
+  .j-col-head{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:800;margin:0 0 22px;color:#fff}
+  .j-col-head svg{width:20px;height:20px;color:#60a5fa}
+  .j-list{position:relative;display:flex;flex-direction:column;gap:16px;padding-left:44px}
+  .j-list::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:2px;background:rgba(255,255,255,.14)}
+  .j-item{
+    position:relative;display:flex;align-items:flex-start;gap:14px;padding:18px;border-radius:16px;
+    background:rgba(15,29,53,.42);border:1px solid rgba(255,255,255,.08);
+    opacity:.54;transition:opacity .35s var(--ease),border-color .35s,background .35s,transform .35s var(--ease);
+  }
+  .j-item.is-active,.j-item:hover{
+    opacity:1;background:rgba(19,37,68,.78);border-color:rgba(59,130,246,.45);transform:translateX(3px);
+  }
+  .j-num{
+    position:absolute;left:-44px;top:20px;width:32px;height:32px;border-radius:50%;
+    display:grid;place-items:center;font-size:.78rem;font-weight:800;
+    background:var(--navy2);border:2px solid rgba(255,255,255,.22);color:var(--muted);
+    transition:.35s;
+  }
+  .j-item.is-active .j-num,.j-item:hover .j-num{
+    background:#ffffff;border-color:#ffffff;color:#040a14;box-shadow:0 0 0 5px rgba(37,99,235,.22);
+  }
+  .j-ic{
+    width:42px;height:42px;border-radius:11px;flex:none;display:grid;place-items:center;
+    background:rgba(37,99,235,.16);border:1px solid rgba(96,165,250,.28);color:#93c5fd;
+  }
+  .j-ic svg{width:20px;height:20px}
+  .j-body{flex:1;min-width:0}
+  .j-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .j-top h4{margin:0;font-size:1rem;font-weight:700;color:#fff;line-height:1.35}
+  .j-year{
+    font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#cbd5e1;
+  }
+  .j-where{font-size:.83rem;color:#93c5fd;font-weight:600;margin-bottom:4px}
+  .j-desc{margin:0;font-size:.84rem;color:var(--muted);line-height:1.55}
+
+  /* ===== SKILL & TOOLS (Blok Ringkas Elegan, Tanpa Marquee) ===== */
+  #skill{padding-top:76px;padding-bottom:84px}
+  .skill-panel{
+    background:rgba(9,19,36,.72);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:30px;
+    backdrop-filter:blur(10px);
+  }
+  .skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+  .skill-card{
+    background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;padding:18px;transition:border-color .25s,transform .25s var(--ease),background .25s;
+  }
+  .skill-card:hover{border-color:rgba(59,130,246,.5);background:rgba(37,99,235,.09);transform:translateY(-3px)}
+  .skill-card .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:#93c5fd;margin-bottom:12px}
+  .skill-card .ic svg{width:19px;height:19px}
+  .skill-card h3{margin:0 0 6px;font-size:.96rem;font-weight:700;color:#fff}
+  .skill-card p{margin:0;font-size:.82rem;color:var(--muted);line-height:1.55}
+  .tech-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
+  .tech-row span{
+    font-size:.76rem;font-weight:600;padding:6px 13px;border-radius:8px;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#cbd5e1;
+  }
+
+  /* ===== 3 FOLDERS GLASSMORPHIC + PREVIEW FOTO NYATA ===== */
+  #work{padding-top:86px;padding-bottom:64px}
+  .folders{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .folder{position:relative;display:block;text-align:left;width:100%;aspect-ratio:1/.84;perspective:1100px;min-height:220px}
+  .folder-tab{
+    position:absolute;top:-12px;left:20px;height:24px;width:44%;border-radius:10px 10px 0 0;
+    background:rgba(22,38,68,.75);border:1px solid rgba(255,255,255,.16);border-bottom:none;
+    backdrop-filter:blur(12px);
+  }
+  .folder-body{
+    position:absolute;inset:0;border-radius:18px;overflow:hidden;
+    background:linear-gradient(160deg,rgba(25,44,78,.64),rgba(9,19,36,.84));
+    border:1px solid rgba(255,255,255,.16);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 24px 54px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.14);
+    transition:transform .45s var(--ease),border-color .35s,box-shadow .45s;
+  }
+  .folder:hover .folder-body,.folder:focus-visible .folder-body,.folder.peek .folder-body{
+    transform:translateY(-8px) rotateX(4deg);
+    border-color:rgba(59,130,246,.55);
+    box-shadow:0 34px 66px rgba(0,0,0,.6),0 0 0 1px rgba(59,130,246,.32);
+  }
+  /* Preview nyata menyembul saat hover */
+  .folder-previews{
+    position:absolute;left:12%;right:12%;top:22%;height:44%;z-index:1;pointer-events:none;
+  }
+  .folder-prev-card{
+    position:absolute;inset:0;border-radius:10px;overflow:hidden;background:#0f1d35;
+    border:1px solid rgba(255,255,255,.22);box-shadow:0 14px 30px rgba(0,0,0,.45);
+    transform:translate3d(0,28px,0) rotate(var(--r,0deg)) scale(.94);opacity:.72;
+    transition:transform .5s var(--ease),opacity .45s;
+  }
+  .folder-prev-card img{width:100%;height:100%;object-fit:cover}
+  .folder-prev-card.empty-card{
+    display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;
+    background:linear-gradient(135deg,#17284a,#0d1930);color:#93c5fd;font-size:.76rem;font-weight:700;
+  }
+  .folder-prev-card:nth-child(1){--r:-6deg;left:6%;right:10%;z-index:1}
+  .folder-prev-card:nth-child(2){--r:5deg;left:10%;right:6%;z-index:2}
+  .folder-prev-card:nth-child(3){--r:-1deg;z-index:3}
+  .folder:hover .folder-prev-card,.folder:focus-visible .folder-prev-card,.folder.peek .folder-prev-card{opacity:1}
+  .folder:hover .folder-prev-card:nth-child(1),.folder.peek .folder-prev-card:nth-child(1){transform:translate3d(-12px,-22px,0) rotate(-9deg) scale(.98)}
+  .folder:hover .folder-prev-card:nth-child(2),.folder.peek .folder-prev-card:nth-child(2){transform:translate3d(12px,-28px,0) rotate(7deg) scale(.99)}
+  .folder:hover .folder-prev-card:nth-child(3),.folder.peek .folder-prev-card:nth-child(3){transform:translate3d(0,-34px,0) rotate(-1deg) scale(1)}
+
+  .folder-front{
+    position:absolute;left:0;right:0;bottom:0;height:54%;z-index:4;padding:18px 20px;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    background:linear-gradient(180deg,rgba(7,15,30,.12) 0%,rgba(6,13,26,.94) 38%,#050c19 100%);
+    border-top:1px solid rgba(255,255,255,.1);
+  }
+  .folder-top-row{position:absolute;top:16px;left:18px;right:18px;z-index:4;display:flex;justify-content:space-between;align-items:center}
+  .folder-icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(37,99,235,.22);color:#93c5fd;border:1px solid rgba(96,165,250,.28)}
+  .folder-icon svg{width:19px;height:19px}
+  .folder-count{font-size:.7rem;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(37,99,235,.26);border:1px solid rgba(96,165,250,.4);color:#dbeafe}
+  .folder-bottom-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+  .folder-meta h3{margin:0 0 3px;font-size:1.25rem;font-weight:800;letter-spacing:-.02em;color:#fff}
+  .folder-meta p{margin:0;font-size:.8rem;color:var(--muted)}
+  .folder-dots{
+    min-width:44px;min-height:32px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#e2e8f0;font-size:.86rem;letter-spacing:2px;font-weight:800;
+  }
+
+  /* ===== LAYAR TRANSISI PORTOFOLIO: GELAP -> TERANG TANPA SAMBUNGAN =====
+     Satu layar penuh (sticky) yang jadi "tirai" transisi.
+     Kata PORTOFOLIO membesar, lalu putih menutup layar secara bertahap.
+     Tidak ada garis/border di ujung, jadi terasa mengambang. */
+  .zoom-stage{
+    position:relative;z-index:1;height:260vh;background:var(--navy);
+    --zoom-s:1;--zoom-o:1;--veil-o:0;--glow-o:.9;--cap-o:1;
+  }
+  .zoom-sticky{
+    position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;
+    display:grid;place-items:center;background:var(--navy);
+  }
+  .zoom-sticky::before{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background-image:var(--contour-dark);background-size:320px 320px;opacity:.055;
+  }
+  .zoom-glow{
+    position:absolute;left:50%;top:50%;z-index:1;pointer-events:none;
+    width:150vmax;height:150vmax;transform:translate(-50%,-50%);
+    background:radial-gradient(circle at 50% 50%,rgba(96,165,250,.22) 0%,rgba(37,99,235,.12) 40%,transparent 66%);
+    opacity:var(--glow-o,.9);transition:opacity .08s linear;
+  }
+  .zoom-word{
+    position:relative;z-index:2;display:block;white-space:nowrap;
+    font-size:clamp(3.1rem,13.5vw,10.5rem);font-weight:800;letter-spacing:-.045em;line-height:.95;
+    color:#ffffff;text-transform:uppercase;text-align:center;
+    transform-origin:50% 50%;will-change:transform,opacity;
+    transform:translate3d(0,0,0) scale(var(--zoom-s,1));opacity:var(--zoom-o,1);
+  }
+  .zoom-caption{
+    position:absolute;left:0;right:0;bottom:16%;z-index:2;pointer-events:none;text-align:center;
+    font-size:clamp(.62rem,1.5vw,.74rem);font-weight:700;letter-spacing:.36em;text-transform:uppercase;
+    color:rgba(191,219,254,.6);opacity:var(--cap-o,1);
+  }
+  .zoom-veil{
+    position:absolute;inset:0;z-index:3;pointer-events:none;
+    background:linear-gradient(180deg,#ffffff 0%,#f7faff 55%,#eef4fc 100%);
+    opacity:var(--veil-o,0);
+  }
+  @media(max-width:820px){
+    .zoom-stage{height:230vh}
+    .zoom-word{font-size:clamp(2.6rem,17vw,4.6rem);letter-spacing:-.03em}
+    .zoom-caption{bottom:20%;letter-spacing:.26em}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .zoom-stage{height:auto}
+    .zoom-sticky{
+      position:relative;height:auto;padding:104px 18px 92px;
+      background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 44%,#eef2f8 88%,var(--paper) 100%);
+    }
+    .zoom-veil{display:none}
+    .zoom-glow{opacity:.45}
+    .zoom-caption{bottom:26px}
+  }
+
+  /* ===== DETAIL PORTFOLIO (Kanvas Putih Penuh Berkontur, Tanpa Rounded Sheet) ===== */
+  #detail{padding-top:88px;padding-bottom:76px}
+  .detail-head-wrap{position:relative;text-align:center;margin-bottom:36px;padding-top:16px}
+  .detail-watermark{
+    position:absolute;left:50%;top:-14px;transform:translateX(-50%);
+    font-size:clamp(3.4rem,10vw,6.8rem);font-weight:800;letter-spacing:-.04em;
+    color:rgba(15,23,42,.05);pointer-events:none;user-select:none;white-space:nowrap;z-index:0;
+  }
+  .detail-head-wrap .sec-title{position:relative;z-index:1;margin-bottom:26px}
+
+  /* Tab Bar Putih Lebar */
+  .seg-bar{
+    position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+    max-width:740px;margin:0 auto 38px;padding:7px;border-radius:14px;
+    background:#ffffff;border:1px solid var(--lineL);
+    box-shadow:0 12px 34px rgba(15,23,42,.07);
+  }
+  .seg-bar button{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    min-height:56px;padding:10px 14px;border-radius:var(--r-btn);
+    font-size:.86rem;font-weight:700;color:var(--mutedL);transition:.22s;
+  }
+  .seg-bar button svg{width:18px;height:18px}
+  .seg-bar button:hover{background:#f1f5f9;color:var(--inkL)}
+  .seg-bar button[aria-selected="true"]{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(37,99,235,.32)}
+
+  .carousel-wrap{position:relative}
+  .carousel{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 24px;scrollbar-width:none}
+  .carousel[hidden]{display:none}
+  .carousel::-webkit-scrollbar{display:none}
+  .p-card{
+    flex:0 0 clamp(270px,31%,350px);scroll-snap-align:start;background:#fff;border:1px solid var(--lineL);
+    border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 10px 28px rgba(15,23,42,.05);transition:transform .28s var(--ease),box-shadow .28s,border-color .28s;
+  }
+  .p-card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(15,23,42,.11);border-color:rgba(37,99,235,.35)}
+  .p-thumb{aspect-ratio:16/10;background:#e2e8f0;overflow:hidden;position:relative}
+  .p-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .45s var(--ease)}
+  .p-card:hover .p-thumb img{transform:scale(1.04)}
+  .p-thumb .ph{width:100%;height:100%;display:grid;place-items:center;color:#64748b;font-size:.8rem;font-weight:700;padding:12px;text-align:center}
+  .p-thumb .tag{position:absolute;top:12px;left:12px;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:8px;color:#fff}
+  .tag.official{background:#059669}.tag.local{background:var(--accent)}.tag.draft{background:#64748b}
+  .p-body{padding:20px;display:flex;flex-direction:column;flex:1}
+  .p-body h4{margin:0 0 6px;font-size:1.04rem;font-weight:800;letter-spacing:-.01em;color:var(--inkL);line-height:1.32}
+  .p-role{font-size:.78rem;color:var(--accent);margin:0 0 10px;font-weight:700}
+  .p-desc{font-size:.85rem;color:var(--mutedL);line-height:1.62;margin:0 0 18px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .p-more{
+    margin-top:auto;min-height:44px;width:100%;padding:10px 16px;border-radius:var(--r-btn);
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--accent);color:#fff;font-size:.84rem;font-weight:700;
+    box-shadow:0 8px 20px rgba(37,99,235,.24);transition:.22s;
+  }
+  .p-more:hover{background:var(--accent2)}
+  .p-more svg{width:15px;height:15px}
+  .car-nav{
+    position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+    background:var(--accent);color:#fff;border:none;display:grid;place-items:center;
+    box-shadow:0 10px 24px rgba(37,99,235,.34);z-index:3;transition:.2s;
+  }
+  .car-nav:hover{background:var(--accent2);transform:translateY(-50%) scale(1.06)}
+  .car-nav svg{width:18px;height:18px}
+  .car-prev{left:-14px}.car-next{right:-14px}
+  .empty-note{padding:42px 24px;border:1px dashed rgba(15,23,42,.2);border-radius:16px;color:var(--mutedL);font-size:.92rem;background:#ffffff;text-align:center}
+
+  /* ===== GALERI POLAROID (7 Foto Asli Terverifikasi) ===== */
+  #gallery{padding-top:56px;padding-bottom:88px}
+  .polaroid-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:center;padding:12px 4px;
+  }
+  .polaroid{
+    background:#ffffff;padding:10px 10px 16px;border-radius:12px;border:1px solid rgba(15,23,42,.08);
+    box-shadow:0 16px 36px rgba(15,23,42,.1);
+    transform:translate3d(0,36px,0) scale(.86) rotate(0deg);opacity:0;
+    transition:transform .7s var(--ease),opacity .6s var(--ease),box-shadow .3s;
+  }
+  .polaroid-grid.bloom .polaroid{
+    opacity:1;transform:translate3d(0,var(--py,0px),0) scale(1) rotate(var(--pr,0deg));
+  }
+  .polaroid-grid.bloom .polaroid:hover{
+    transform:translate3d(0,calc(var(--py,0px) - 6px),0) scale(1.03) rotate(0deg);
+    box-shadow:0 24px 48px rgba(15,23,42,.16);z-index:4;
+  }
+  .polaroid:nth-child(1){--pr:-4.5deg;--py:8px;transition-delay:.04s}
+  .polaroid:nth-child(2){--pr:3.2deg;--py:-8px;transition-delay:.1s}
+  .polaroid:nth-child(3){--pr:-2.6deg;--py:10px;transition-delay:.16s}
+  .polaroid:nth-child(4){--pr:4.4deg;--py:-4px;transition-delay:.22s}
+  .polaroid:nth-child(5){--pr:2.8deg;--py:-6px;transition-delay:.28s}
+  .polaroid:nth-child(6){--pr:-4deg;--py:8px;transition-delay:.34s}
+  .polaroid:nth-child(7){--pr:2.4deg;--py:-4px;transition-delay:.4s}
+  .polaroid-img{aspect-ratio:4/3;border-radius:7px;overflow:hidden;background:#e2e8f0;margin-bottom:10px}
+  .polaroid-img img{width:100%;height:100%;object-fit:cover}
+  .polaroid-cap{margin:0;font-size:.76rem;font-weight:700;color:var(--inkL);text-align:center;line-height:1.35}
+
+  /* ===== CONTACT BENTO (4 Kartu Putih, 2 Kolom) ===== */
+  #contact{padding-top:64px;padding-bottom:84px}
+  .bento-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .bento-col{display:flex;flex-direction:column;gap:24px;min-width:0}
+  .bento-card{
+    background:#ffffff;border:1px solid var(--lineL);border-radius:var(--r-card);padding:26px;
+    box-shadow:0 16px 42px rgba(15,23,42,.06);
+  }
+  .bento-card h3{margin:0 0 6px;font-size:1.25rem;font-weight:800;color:var(--inkL)}
+  .bento-sub{margin:0 0 20px;font-size:.86rem;color:var(--mutedL);line-height:1.55}
+
+  .field{margin-bottom:15px}
+  .field label{display:block;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mutedL);margin-bottom:7px}
+  .input-ic{position:relative}
+  .input-ic svg{position:absolute;left:14px;top:14px;width:18px;height:18px;color:#94a3b8;pointer-events:none}
+  .input-ic input,.input-ic textarea{
+    width:100%;min-height:46px;padding:12px 14px 12px 42px;border-radius:var(--r-btn);
+    border:1px solid #e2e8f0;background:#f3f4f6;font-family:inherit;font-size:.9rem;color:var(--inkL);
+    transition:border-color .2s,background .2s,box-shadow .2s;resize:vertical;
+  }
+  .input-ic input:focus,.input-ic textarea:focus{outline:none;background:#fff;border-color:var(--accent);box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+  .form-note{font-size:.76rem;color:var(--mutedL);margin:12px 0 0;line-height:1.55}
+
+  /* Find Me vertikal + foto Luky di bawah */
+  .find-list{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+  .find-row{
+    display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border-radius:12px;
+    background:#f8fafc;border:1px solid var(--lineL);color:var(--inkL);font-weight:700;font-size:.88rem;
+    transition:border-color .2s,background .2s,transform .2s;
+  }
+  .find-row:hover{border-color:var(--accent);background:#eff6ff;transform:translateX(3px)}
+  .find-ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#e0e7ff;color:var(--accent);flex:none}
+  .find-ic svg{width:17px;height:17px}
+  .find-row .ext{margin-left:auto;width:16px;height:16px;color:#94a3b8}
+  .find-photo{border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#e2e8f0;border:1px solid var(--lineL)}
+  .find-photo img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+
+  /* Upload Foto Profil Lokal (Demo) */
+  .upload-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .upload-label{
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:var(--r-btn);
+    background:#f3f4f6;border:1px dashed #cbd5e1;font-size:.82rem;font-weight:700;color:var(--inkL);cursor:pointer;
+  }
+  .upload-label:hover{border-color:var(--accent);color:var(--accent)}
+  .upload-label input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .upload-prev{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);display:none}
+  .upload-prev.show{display:block}
+  .upload-name{font-size:.76rem;color:var(--mutedL)}
+
+  .demo-badge{
+    display:inline-flex;align-items:center;gap:6px;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    color:#92400e;background:#fef3c7;border:1px solid #fde68a;padding:5px 10px;border-radius:8px;margin-bottom:14px;
+  }
+  .comment-list{max-height:360px;overflow-y:auto;padding-right:4px}
+  .comment-item{padding:14px 0;border-bottom:1px solid var(--lineL)}
+  .comment-item:first-child{padding-top:0}
+  .comment-item:last-child{border-bottom:none;padding-bottom:0}
+  .comment-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .comment-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:800;background:#dbeafe;color:var(--accent);flex:none;overflow:hidden}
+  .comment-av img{width:100%;height:100%;object-fit:cover}
+  .comment-name{font-size:.88rem;font-weight:800;color:var(--inkL)}
+  .comment-time{font-size:.72rem;color:var(--mutedL);margin-left:auto}
+  .comment-text{font-size:.86rem;color:#475569;line-height:1.6;margin:0}
+
+  /* ===== FOOTER TERANG ===== */
+  footer{background:#ffffff;color:var(--mutedL);border-top:1px solid var(--lineL);padding:34px 22px;text-align:center}
+  footer .f-inner{max-width:var(--max);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:.84rem}
+  footer .f-links{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+  footer .f-links a{
+    display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:var(--r-btn);
+    font-weight:700;color:var(--accent);background:#eff6ff;border:1px solid rgba(37,99,235,.16);
+  }
+  footer .f-links a:hover{background:var(--accent);color:#fff}
+
+  /* ===== MODAL ===== */
+  .modal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.open{display:flex}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(4,10,20,.74);backdrop-filter:blur(6px)}
+  .modal-box{position:relative;z-index:1;width:100%;max-width:640px;max-height:88vh;overflow:auto;background:#fff;color:var(--inkL);border-radius:20px;box-shadow:0 40px 90px rgba(0,0,0,.5);animation:pop .26s var(--ease)}
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+  .modal-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:10px;background:rgba(15,23,42,.08);color:var(--inkL);display:grid;place-items:center;z-index:3;transition:.2s}
+  .modal-close:hover{background:rgba(15,23,42,.16)}
+  .modal-close svg{width:18px;height:18px}
+  .modal-media{aspect-ratio:16/9;background:#e2e8f0;overflow:hidden}
+  .modal-media img{width:100%;height:100%;object-fit:cover}
+  .modal-media .ph{width:100%;height:100%;display:grid;place-items:center;color:#64748b;font-size:.82rem;font-weight:700}
+  .modal-content{padding:24px 26px 30px}
+  .modal-cat{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;display:block}
+  .modal-content h3{margin:0 0 4px;font-size:1.45rem;letter-spacing:-.02em;line-height:1.22}
+  .modal-role{font-size:.84rem;color:var(--mutedL);font-weight:600;margin:0 0 16px}
+  .modal-status{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:800;padding:6px 12px;border-radius:8px;background:#eff6ff;color:var(--accent);margin-bottom:18px}
+  .modal-block{border-top:1px solid var(--lineL);padding:16px 0}
+  .modal-block:last-child{border-bottom:none;padding-bottom:0}
+  .modal-block h4{margin:0 0 8px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mutedL);font-weight:800}
+  .modal-block p{margin:0;font-size:.9rem;line-height:1.7;color:#475569}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chips span{font-size:.74rem;font-weight:700;padding:5px 11px;border-radius:8px;background:#f1f5f9;color:#334155}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:1024px){
+    .about3{grid-template-columns:1fr;gap:30px;text-align:center}
+    .about-left,.about-right{max-width:560px;margin:0 auto}
+    .skill-grid{grid-template-columns:repeat(2,1fr)}
+    .folders{grid-template-columns:repeat(3,1fr);gap:18px}
+    .polaroid-grid{grid-template-columns:repeat(3,1fr)}
+  }
+  @media(max-width:860px){
+    .nav-wrap{top:18px;padding:0 10px}
+    .nav{padding:5px;gap:4px}
+    .nav-links{gap:8px}
+    .nav-links a{padding:0 10px;font-size:.76rem;min-height:44px}
+    .nav-admin-mob{display:inline-flex}
+    .journey,.bento-grid{grid-template-columns:1fr;gap:24px}
+    .folders{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+    .car-prev{left:2px}.car-next{right:2px}
+  }
+  @media(max-width:760px){
+    .polaroid-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+    .polaroid:nth-child(odd){--pr:-2.2deg;--py:0px}
+    .polaroid:nth-child(even){--pr:2.2deg;--py:4px}
+  }
+  @media(max-width:600px){
+    section{padding:72px 16px}
+    .nav-links a{padding:0 9px;font-size:.72rem}
+    .nav-mascot{width:20px;height:20px;top:-19px}
+    .nav-mascot::after{width:6px;height:6px;bottom:-4px}
+    .skill-grid{grid-template-columns:1fr}
+    .skill-panel{padding:20px 16px}
+    .seg-bar{padding:6px;gap:8px}
+    .seg-bar button{font-size:.76rem;padding:8px 6px;min-height:52px}
+    .car-nav{display:none}
+    .p-card{flex:0 0 84%}
+    .bento-card{padding:20px 18px}
+    .j-list{padding-left:38px}
+    .j-list::before{left:12px}
+    .j-num{left:-38px;width:28px;height:28px;font-size:.72rem}
+  }
+  @media(max-width:380px){
+    .nav-links a{padding:0 7px;font-size:.69rem}
+    .polaroid-grid{gap:10px}
+    .polaroid{padding:7px 7px 12px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+    html.js-anim .reveal,.polaroid{opacity:1!important;transform:none!important}
+    .zoom-word{transform:none!important;opacity:1!important}
+  }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ================= NAV (4 Menu + Maskot + Adaptif) ================= -->
+<div class="nav-wrap">
+  <nav class="nav" id="mainNav" aria-label="Navigasi utama">
+    <div class="nav-mascot" id="navMascot" aria-hidden="true"><span></span><span></span></div>
+    <div class="nav-links" id="navLinks">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#work">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+  <a class="nav-admin-mob" href="https://luxky.sija-smkn11malang.my.id/login.php" target="_blank" rel="noopener" title="Login Admin" aria-label="Login Admin">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+  </a>
+</div>
+
+<!-- ================= HERO ================= -->
+<header id="home" class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <h1 class="reveal">WELCOME TO MY<span class="line2">PORTFOLIO</span></h1>
+    <div class="hero-meta reveal">
+      <p class="hero-ident"><strong>Luky Irfandi</strong> — Web Developer &amp; IoT · SMKN 11 Malang</p>
+      <div class="hero-cta">
+        <a href="#work" class="btn btn-primary">
+          View Portfolio
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-ghost">Contact Me</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-ridge" aria-hidden="true"></div>
+  <div class="hero-fg-depth" aria-hidden="true"></div>
+</header>
+
+<!-- ================= ABOUT ME ================= -->
+<section id="about" class="band-dark">
+  <div class="container">
+    <div class="sec-title reveal">
+      <h2>About Me</h2>
+    </div>
+    <div class="about3">
+      <div class="about-left reveal">
+        <h3><span class="blue">Hi, I'm</span>Luky Irfandi</h3>
+        <p class="about-role">Web Developer &amp; IoT Engineer<br>Malang, Indonesia</p>
+        <a class="btn btn-primary" href="PORTOFOLIO-HRD.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          View CV
+        </a>
+      </div>
+
+      <div class="reveal">
+        <div class="about-portrait" id="aboutPortrait" aria-label="Foto Luky Irfandi dengan efek reveal interaktif">
+          <img src="assets/portrait-card.jpg" alt="Foto Luky Irfandi" loading="lazy">
+          <img class="portrait-alt" src="assets/portrait-card.jpg" alt="" aria-hidden="true" loading="lazy">
+        </div>
+        <div class="about-portrait-hint">Arahkan kursor / ketuk foto untuk efek blueprint reveal</div>
+      </div>
+
+      <div class="about-right reveal">
+        <p>Siswa SMKN 11 Malang jurusan Sistem Informasi Jaringan dan Aplikasi (SIJA). Fokus pada pengembangan web dan sistem embedded — membangun solusi nyata dari kode, rangkaian, sampai produk yang dicetak 3D.</p>
+        <a class="btn btn-primary" href="#work">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13 5l-2 14"/></svg>
+          View Projects
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION & EXPERIENCE ================= -->
+<section id="journey" class="band-dark">
+  <div class="container">
+    <div class="sec-title reveal">
+      <h2>Education &amp; Experience</h2>
+      <p>Riwayat pendidikan dan pengalaman yang sudah dijalani.</p>
+    </div>
+    <div class="journey">
+      <div class="reveal">
+        <h3 class="j-col-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          Education
+        </h3>
+        <div class="j-list">
+          <article class="j-item is-active">
+            <span class="j-num">1</span>
+            <div class="j-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+            <div class="j-body">
+              <div class="j-top">
+                <h4>SMKN 11 Malang</h4>
+                <span class="j-year">2024 — Sekarang</span>
+              </div>
+              <div class="j-where">Sistem Informasi Jaringan dan Aplikasi (SIJA)</div>
+              <p class="j-desc">Fokus pada jaringan, pemrograman, dan pengembangan aplikasi.</p>
+            </div>
+          </article>
+          <article class="j-item">
+            <span class="j-num">2</span>
+            <div class="j-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <div class="j-body">
+              <div class="j-top">
+                <h4>SMPN 1 Malang</h4>
+                <span class="j-year">2021 — 2024</span>
+              </div>
+              <div class="j-where">Pendidikan menengah pertama</div>
+            </div>
+          </article>
+          <article class="j-item">
+            <span class="j-num">3</span>
+            <div class="j-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg></div>
+            <div class="j-body">
+              <div class="j-top">
+                <h4>SDN 1 Malang</h4>
+                <span class="j-year">2015 — 2021</span>
+              </div>
+              <div class="j-where">Pendidikan dasar</div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <h3 class="j-col-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Experience
+        </h3>
+        <div class="j-list">
+          <article class="j-item is-active">
+            <span class="j-num">1</span>
+            <div class="j-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16.5 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div class="j-body">
+              <div class="j-top">
+                <h4>Kapten Tim Esports Free Fire</h4>
+                <span class="j-year">2024 — Sekarang</span>
+              </div>
+              <div class="j-where">Kompetisi &amp; manajemen tim</div>
+              <p class="j-desc">FFML Nusantara Series – Malang Qualifier, Clash Squad Whiz League (CSWL).</p>
+            </div>
+          </article>
+          <article class="j-item">
+            <span class="j-num">2</span>
+            <div class="j-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+            <div class="j-body">
+              <div class="j-top">
+                <h4>Owner &amp; Founder KOPI LOYO</h4>
+                <span class="j-year">2024 — Sekarang</span>
+              </div>
+              <div class="j-where">Usaha F&amp;B</div>
+              <p class="j-desc">Mengelola operasional, pemasaran, dan branding produk kopi.</p>
+            </div>
+          </article>
+          <article class="j-item">
+            <span class="j-num">3</span>
+            <div class="j-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+            <div class="j-body">
+              <div class="j-top">
+                <h4>Web &amp; IoT Developer</h4>
+                <span class="j-year">Proyek Mandiri</span>
+              </div>
+              <div class="j-where">Proyek pribadi dan sekolah</div>
+              <p class="j-desc">Website UMKM, dashboard smart farming, dan perangkat audio kustom.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILL & TOOLS (Ringkas Elegan, Tanpa Marquee) ================= -->
+<section id="skill" class="band-dark">
+  <div class="container">
+    <div class="sec-title reveal">
+      <h2>Skill &amp; Tools</h2>
+      <p>Teknologi dan keahlian yang digunakan dalam web, IoT, dan produk fisik.</p>
+    </div>
+    <div class="skill-panel reveal">
+      <div class="skill-grid">
+        <article class="skill-card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13 5l-2 14"/></svg></div>
+          <h3>Web Development</h3>
+          <p>HTML, CSS, JavaScript, React, Node.js. Antarmuka responsif dan backend API.</p>
+        </article>
+        <article class="skill-card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+          <h3>IoT &amp; Embedded</h3>
+          <p>ESP32, sensor, relay, MQTT, ThingsBoard. Firmware dan integrasi perangkat.</p>
+        </article>
+        <article class="skill-card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></div>
+          <h3>UI/UX &amp; 3D</h3>
+          <p>Desain antarmuka, CAD, dan 3D printing untuk produk fisik kustom.</p>
+        </article>
+        <article class="skill-card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16.5 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Kepemimpinan</h3>
+          <p>Kapten tim Esports Free Fire. Manajemen tim, strategi, dan kompetisi.</p>
+        </article>
+      </div>
+      <div class="tech-row">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Node.js</span><span>Supabase</span><span>ESP32</span><span>MQTT</span><span>Arduino</span><span>Figma</span><span>CAD</span><span>Git</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 FOLDERS GLASSMORPHIC ================= -->
+<section id="work" class="band-dark">
+  <div class="container">
+    <div class="sec-title reveal">
+      <h2>Portfolio Archive</h2>
+      <p>Pilih folder untuk melihat daftar proyek dan catatan verifikasi.</p>
+    </div>
+    <div class="folders">
+      <button class="folder reveal" data-open="projects" aria-label="Buka folder Projects">
+        <div class="folder-tab"></div>
+        <div class="folder-body">
+          <div class="folder-top-row">
+            <span class="folder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></span>
+            <span class="folder-count"><span id="countProjects">15</span> Items</span>
+          </div>
+          <div class="folder-previews" aria-hidden="true">
+            <div class="folder-prev-card"><img src="assets/smartfarm.jpg" alt="" loading="lazy"></div>
+            <div class="folder-prev-card"><img src="assets/umkm.jpg" alt="" loading="lazy"></div>
+            <div class="folder-prev-card"><img src="assets/print3d.jpg" alt="" loading="lazy"></div>
+          </div>
+          <div class="folder-front">
+            <div class="folder-bottom-row">
+              <div class="folder-meta">
+                <h3>Projects</h3>
+                <p>Web, IoT, kreatif &amp; bisnis</p>
+              </div>
+              <span class="folder-dots" aria-hidden="true">•••</span>
+            </div>
+          </div>
+        </div>
+      </button>
+
+      <button class="folder reveal" data-open="certs" aria-label="Buka folder Certificates">
+        <div class="folder-tab"></div>
+        <div class="folder-body">
+          <div class="folder-top-row">
+            <span class="folder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="9" r="6"/><path d="M8.2 14 7 22l5-3 5 3-1.2-8"/></svg></span>
+            <span class="folder-count"><span id="countCerts">0</span> Items</span>
+          </div>
+          <div class="folder-previews" aria-hidden="true">
+            <div class="folder-prev-card empty-card">Belum ada data</div>
+            <div class="folder-prev-card empty-card">Sertifikat kosong</div>
+          </div>
+          <div class="folder-front">
+            <div class="folder-bottom-row">
+              <div class="folder-meta">
+                <h3>Certificates</h3>
+                <p>Menunggu verifikasi</p>
+              </div>
+              <span class="folder-dots" aria-hidden="true">•••</span>
+            </div>
+          </div>
+        </div>
+      </button>
+
+      <button class="folder reveal" data-open="awards" aria-label="Buka folder Awards">
+        <div class="folder-tab"></div>
+        <div class="folder-body">
+          <div class="folder-top-row">
+            <span class="folder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"/></svg></span>
+            <span class="folder-count"><span id="countAwards">0</span> Items</span>
+          </div>
+          <div class="folder-previews" aria-hidden="true">
+            <div class="folder-prev-card empty-card">Belum ada data</div>
+            <div class="folder-prev-card empty-card">Penghargaan kosong</div>
+          </div>
+          <div class="folder-front">
+            <div class="folder-bottom-row">
+              <div class="folder-meta">
+                <h3>Awards</h3>
+                <p>Menunggu verifikasi</p>
+              </div>
+              <span class="folder-dots" aria-hidden="true">•••</span>
+            </div>
+          </div>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LAYAR TRANSISI PORTOFOLIO (satu layar penuh, dark -> light) ========== -->
+<div class="zoom-stage" id="zoomStage" aria-hidden="true">
+  <div class="zoom-sticky">
+    <div class="zoom-glow" id="zoomGlow"></div>
+    <div class="zoom-word" id="zoomWord">PORTOFOLIO</div>
+    <div class="zoom-caption" id="zoomCaption">15 Proyek &middot; Scroll untuk lanjut</div>
+    <div class="zoom-veil" id="zoomVeil"></div>
+  </div>
+</div>
+
+<!-- ================= DETAIL PORTFOLIO (Kanvas Putih Penuh Berkontur) ================= -->
+<section id="detail" class="band-light" data-light="1">
+  <div class="container">
+    <div class="detail-head-wrap">
+      <span class="detail-watermark" aria-hidden="true">Portfolio</span>
+      <div class="sec-title reveal">
+        <h2 id="detailTitle">Projects</h2>
+        <p id="detailSub">Semua proyek yang sudah dibuat dan diverifikasi.</p>
+      </div>
+    </div>
+
+    <div class="seg-bar" role="tablist" aria-label="Kategori portfolio">
+      <button role="tab" data-tab="projects" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13 5l-2 14"/></svg>
+        Projects
+      </button>
+      <button role="tab" data-tab="certs" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="9" r="6"/><path d="M8.2 14 7 22l5-3 5 3-1.2-8"/></svg>
+        Certificates
+      </button>
+      <button role="tab" data-tab="awards" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/></svg>
+        Awards
+      </button>
+    </div>
+
+    <div class="carousel-wrap reveal">
+      <button class="car-nav car-prev" id="carPrev" aria-label="Sebelumnya">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <div class="carousel" id="carousel" role="list" aria-live="polite"></div>
+      <button class="car-nav car-next" id="carNext" aria-label="Berikutnya">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div id="carEmpty" class="empty-note" hidden></div>
+  </div>
+</section>
+
+<!-- ================= GALERI POLAROID (7 Foto Asli Terverifikasi) ================= -->
+<section id="gallery" class="band-light" data-light="1">
+  <div class="container">
+    <div class="sec-title reveal">
+      <h2>Project Snapshots</h2>
+      <p>Dokumentasi visual proyek nyata yang sudah dikerjakan.</p>
+    </div>
+    <div class="polaroid-grid" id="polaroidGrid">
+      <figure class="polaroid">
+        <div class="polaroid-img"><img src="assets/esports.jpg" alt="Tim Esports Free Fire" loading="lazy"></div>
+        <figcaption class="polaroid-cap">Esports Free Fire</figcaption>
+      </figure>
+      <figure class="polaroid">
+        <div class="polaroid-img"><img src="assets/kopi-loyo.jpg" alt="Usaha KOPI LOYO" loading="lazy"></div>
+        <figcaption class="polaroid-cap">KOPI LOYO</figcaption>
+      </figure>
+      <figure class="polaroid">
+        <div class="polaroid-img"><img src="assets/umkm.jpg" alt="Website UMKM" loading="lazy"></div>
+        <figcaption class="polaroid-cap">Website UMKM</figcaption>
+      </figure>
+      <figure class="polaroid">
+        <div class="polaroid-img"><img src="assets/print3d.jpg" alt="3D Printing &amp; Desain Kustom" loading="lazy"></div>
+        <figcaption class="polaroid-cap">3D Printing Kustom</figcaption>
+      </figure>
+      <figure class="polaroid">
+        <div class="polaroid-img"><img src="assets/radio.jpg" alt="Radio Vintage &amp; Speaker Bluetooth" loading="lazy"></div>
+        <figcaption class="polaroid-cap">Radio Vintage</figcaption>
+      </figure>
+      <figure class="polaroid">
+        <div class="polaroid-img"><img src="assets/smartfarm.jpg" alt="Smart Farming ESP32" loading="lazy"></div>
+        <figcaption class="polaroid-cap">Smart Farming ESP32</figcaption>
+      </figure>
+      <figure class="polaroid">
+        <div class="polaroid-img"><img src="3d-design/lithophane_preview.png" alt="Lithophane 3D Preview" loading="lazy"></div>
+        <figcaption class="polaroid-cap">Lithophane 3D</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT BENTO (4 Kartu Putih, 2 Kolom) ================= -->
+<section id="contact" class="band-soft" data-light="1">
+  <div class="container">
+    <div class="sec-title reveal">
+      <h2>Contact Me</h2>
+      <p>Terbuka untuk kolaborasi proyek web, IoT, dan desain.</p>
+    </div>
+
+    <div class="bento-grid">
+      <!-- KOLOM KIRI: Kartu Hubungi + Kartu Find Me -->
+      <div class="bento-col">
+        <div class="bento-card reveal">
+          <h3>Hubungi</h3>
+          <p class="bento-sub">Ada yang mau didiskusikan? Isi pesan dan kirim langsung ke WhatsApp.</p>
+          <form id="contactForm" novalidate>
+            <div class="field">
+              <label for="cfName">Nama Anda</label>
+              <div class="input-ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input id="cfName" name="name" type="text" autocomplete="name" placeholder="Nama lengkap" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cfEmail">Email Anda</label>
+              <div class="input-ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <input id="cfEmail" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cfMsg">Pesan Anda</label>
+              <div class="input-ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <textarea id="cfMsg" name="message" rows="4" placeholder="Tulis pesan..." required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg>
+              Kirim Pesan via WhatsApp
+            </button>
+            <p class="form-note">Form ini membuka WhatsApp (+62 85755970913) dengan pesan terisi. Tidak ada data dikirim ke server.</p>
+          </form>
+        </div>
+
+        <div class="bento-card reveal">
+          <h3>Find Me</h3>
+          <p class="bento-sub">Terhubung lewat kanal berikut.</p>
+          <div class="find-list">
+            <a class="find-row" href="https://wa.me/6285755970913" target="_blank" rel="noopener">
+              <span class="find-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>
+              <span>WhatsApp · +62 85755970913</span>
+              <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+            <a class="find-row" href="mailto:lukfanddyyy@gmail.com">
+              <span class="find-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+              <span>Email · lukfanddyyy@gmail.com</span>
+              <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+            <a class="find-row" href="https://github.com/lukynwprjct" target="_blank" rel="noopener">
+              <span class="find-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3-.3 6-1.5 6-6.5a5 5 0 0 0-1.4-3.5 4.6 4.6 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.3 12.3 0 0 0-6.4 0C6.9 1.6 5.8 1.9 5.8 1.9a4.6 4.6 0 0 0-.1 3.5A5 5 0 0 0 4.3 9c0 5 3 6.2 6 6.5a3.4 3.4 0 0 0-1 2.6V22"/></svg></span>
+              <span>GitHub · @lukynwprjct</span>
+              <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+            <a class="find-row" href="https://instagram.com/lukyirfndi" target="_blank" rel="noopener">
+              <span class="find-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span>
+              <span>Instagram · @lukyirfndi</span>
+              <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+          <div class="find-photo">
+            <img src="assets/portrait-card.jpg" alt="Luky Irfandi" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <!-- KOLOM KANAN: Kartu Tulis Komentar + Kartu Daftar Komentar -->
+      <div class="bento-col">
+        <div class="bento-card reveal">
+          <span class="demo-badge">Demo Lokal — bukan komentar server</span>
+          <h3>Tulis Komentar</h3>
+          <p class="bento-sub">Tinggalkan catatan uji coba (tersimpan di browser via localStorage).</p>
+          <form id="commentForm" novalidate>
+            <div class="field">
+              <label for="cmName">Nama</label>
+              <div class="input-ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input id="cmName" type="text" placeholder="Nama kamu" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cmText">Komentar</label>
+              <div class="input-ic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <textarea id="cmText" rows="3" placeholder="Tulis komentar..." required></textarea>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cmAvatar">Foto Profil (Opsional — Preview Lokal)</label>
+              <div class="upload-row">
+                <label class="upload-label" for="cmAvatar">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  Pilih Foto
+                  <input id="cmAvatar" type="file" accept="image/*">
+                </label>
+                <img id="cmPreview" class="upload-prev" alt="Preview foto profil">
+                <span class="upload-name" id="cmFileName">Hanya preview lokal (maks. ~2MB)</span>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Kirim Komentar</button>
+            <p class="form-note">Foto dan komentar hanya diproses &amp; disimpan secara lokal di browser ini, tidak diunggah ke server.</p>
+          </form>
+        </div>
+
+        <div class="bento-card reveal">
+          <h3>Komentar (<span id="commentCount">0</span>)</h3>
+          <p class="bento-sub">Daftar komentar demo yang tersimpan di perangkat ini.</p>
+          <div id="commentList" class="comment-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER TERANG ================= -->
+<footer data-light="1">
+  <div class="f-inner">
+    <span>© <span id="year">2026</span> Luky Irfandi — SMKN 11 Kota Malang.</span>
+    <div class="f-links">
+      <a href="https://luxky.sija-smkn11malang.my.id/login.php" target="_blank" rel="noopener">Login Admin</a>
+      <a href="PORTOFOLIO-HRD.pdf" target="_blank" rel="noopener">Unduh CV</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" id="modalClose" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div id="modalInner"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DATA ASLI TERVERIFIKASI — jangan diubah atau dipalsukan
+   ============================================================ */
+const PROJECTS = [
+  { title:"Kepemimpinan dan Manajemen Tim Esports Free Fire", role:"Team Captain (Kapten Tim Esports)", cat:"Kepemimpinan", img:"assets/esports.jpg", badge:"official",
+    desc:"Terlibat dalam dunia kompetisi Esports Free Fire dengan mengikuti berbagai turnamen, termasuk FFML Nusantara Series – Malang Qualifier dan Clash Squad Whiz League (CSWL).",
+    tech:["Esports","Team Management","Free Fire"], status:"Proyek resmi",
+    note:"Turnamen: FFML Nusantara Series – Malang Qualifier, Clash Squad Whiz League (CSWL)." },
+  { title:"Pengelolaan Usaha KOPI LOYO", role:"Owner & Founder — Business Manager", cat:"Bisnis", img:"assets/kopi-loyo.jpg", badge:"official",
+    desc:"KOPI LOYO merupakan usaha di bidang Food & Beverage (F&B) yang berfokus pada penjualan berbagai minuman kopi dan non-kopi.",
+    tech:["F&B","Branding","Operations"], status:"Proyek resmi",
+    note:"Mengelola operasional, pemasaran, dan branding produk kopi." },
+  { title:"Pengembangan Website UMKM dengan Fitur Layanan Pelanggan", role:"Full-Stack Web Developer & UI/UX Designer", cat:"Web", img:"assets/umkm.jpg", badge:"official",
+    desc:"Banyak pelaku UMKM masih mengandalkan transaksi manual lewat pesan singkat tanpa katalog tertata. Pembeli sulit mengecek ketersediaan dan harga, dan respon admin yang lambat membuat calon pelanggan membatalkan pembelian.",
+    tech:["Web","UI/UX","Customer Service"], status:"Proyek resmi",
+    note:"Menyelesaikan masalah katalog manual dan respon admin lambat." },
+  { title:"3D Printing & Desain Kustom (Gantungan Kunci & Merchandise)", role:"3D Printing Specialist & CAD Designer", cat:"Kreatif & 3D", img:"assets/print3d.jpg", badge:"official",
+    desc:"Pembuatan produk fisik kustom yang fungsional dan personal—mulai dari komponen mekanik hingga merchandise seperti gantungan kunci—dengan tingkat presisi tinggi.",
+    tech:["3D Printing","CAD","Bambu Lab P1S"], status:"Proyek resmi",
+    note:"Mesin 3D printer profesional Bambu Lab P1S." },
+  { title:"Produksi Radio Vintage & Speaker Bluetooth Kustom", role:"Hardware Developer", cat:"IoT & Hardware", img:"assets/radio.jpg", badge:"official",
+    desc:"Proyek inovasi pembuatan perangkat audio fungsional berdesain retro, termasuk pesanan institusi seperti UPT PTKK Jakarta.",
+    tech:["Hardware","Audio","Bluetooth"], status:"Proyek resmi",
+    note:"Pesanan institusi (UPT PTKK Jakarta)." },
+  { title:"Sistem Smart Farming & Irigasi Otomatis (ESP32)", role:"IoT & Embedded Systems Engineer", cat:"IoT & Hardware", img:"assets/smartfarm.jpg", badge:"official",
+    desc:"Sistem otomatisasi penyiraman tanaman berbasis mikrokontroler ESP32 yang dapat dipantau real-time dari jarak jauh. Dashboard memiliki 4 zona lahan, kontrol pompa, threshold kelembapan, telemetry ThingsBoard, dan RPC.",
+    tech:["ESP32","ThingsBoard","REST/RPC","Chart.js"], status:"Proyek resmi",
+    note:"Dashboard 4 zona: kelembapan tanah, suhu, kontrol relay per lahan, histori." },
+  { title:"LUXKY RC Spray Car (SprayBot)", role:"Hardware & Firmware Developer", cat:"IoT & Hardware", img:null, badge:"local",
+    desc:"Modul penyemprot tanaman otomatis yang dipasang di belakang mobil RC. Dua kepala semprot bergerak naik-turun berlawanan arah, dikonfigurasi lewat halaman web.",
+    tech:["ESP32","A4988","NEMA 17","DHT22","LittleFS","mDNS"], status:"Desain + firmware siap",
+    note:"BOM 31 komponen (Rp2.329.000). Uji hardware lapangan belum terverifikasi." },
+  { title:"Stoplamp Astrea Grand — Matrix WS2812B", role:"Firmware & Web Configurator", cat:"IoT & Hardware", img:null, badge:"local",
+    desc:"Stoplamp custom untuk Honda Astrea Grand memakai matriks WS2812B 12×5 (60 LED) dengan ESP32. Ada configurator web dengan preview Canvas dan 12 mode lampu.",
+    tech:["ESP32","WS2812B","FastLED","Vanilla JS","Canvas"], status:"Configurator siap, firmware prototipe",
+    note:"Mode: Running, Rem, Sein, Hazard, Knight, Napas, Sapu, Strobo, Teks, Custom. BOM ±Rp230.000." },
+  { title:"Luxky E-commerce — Platform Katalog & Dashboard", role:"Full-Stack Web Developer", cat:"Web", img:null, badge:"local",
+    desc:"Platform e-commerce dark premium dengan katalog produk, inquiry WhatsApp, autentikasi, dan dashboard admin. Ada dua varian: React/Vite + Supabase dan versi Node.js local-store.",
+    tech:["React","Vite","Tailwind","Supabase","Zustand"], status:"Prototipe / siap testing",
+    note:"Produk, cart, order masih LocalStorage pada versi lokal. Deploy belum terverifikasi." },
+  { title:"Athenk Feeder — Pemberi Pakan Ikan Otomatis", role:"IoT Firmware Developer", cat:"IoT & Hardware", img:null, badge:"local",
+    desc:"Firmware ESP32 untuk pemberi pakan ikan terjadwal dengan monitoring stok pakan dalam tabung. Jadwal tetap jalan offline lewat RTC + NVS.",
+    tech:["ESP32","DS3231","HC-SR04","LCD I2C","Servo","MQTT WSS"], status:"Firmware tersedia",
+    note:"Batas 6 pemberian/jam, anti-dobel perintah via ID, telemetry fallback HTTPS." },
+  { title:"ESP32 MQTT 8-Relay Controller", role:"Embedded Developer", cat:"IoT & Hardware", img:null, badge:"local",
+    desc:"Kontrol 8 relay lewat MQTT dengan retained state dan status online/offline perangkat (LWT), cocok dipadukan dengan dashboard web.",
+    tech:["ESP32","MQTT","PubSubClient","Wi-Fi"], status:"Sketch tersedia",
+    note:"8 relay (GPIO 23,22,21,19,18,5,4,2), retained state + Last Will status." },
+  { title:"Lithophane 3D from Photo", role:"3D & Creative Developer", cat:"Kreatif & 3D", img:"3d-design/lithophane_preview.png", badge:"local",
+    desc:"Konversi foto menjadi model 3D printable lithophane. STL binary sekitar 331.196 segitiga dengan preview PNG.",
+    tech:["3D Modeling","STL","Lithophane"], status:"STL tersedia",
+    note:"File: figure_lithophane.stl + preview lithophane_preview.png." },
+  { title:"AI Company OS — Task Scheduler", role:"Backend Developer", cat:"Web", img:null, badge:"draft",
+    desc:"Platform 'perusahaan AI' dengan scheduler tugas: antrian atomic, retry/backoff, idempotency, dan pembagian concurrency.",
+    tech:["Node.js","SQLite","REST API"], status:"Perlu konfirmasi source",
+    note:"Source & output test belum ditemukan di folder lokal. Status menunggu konfirmasi pemilik." },
+  { title:"LUXKY Bot v4 — WhatsApp AI Assistant", role:"Bot Developer", cat:"Web", img:null, badge:"draft",
+    desc:"Asisten WhatsApp AI dua peran: admin (akses database) dan customer (negosiasi + persetujuan deal), dengan katalog anti-halusinasi.",
+    tech:["Baileys","Supabase","Node.js","LLM"], status:"Perlu konfirmasi source",
+    note:"Source bot & screenshot belum ditemukan di folder lokal. Status menunggu konfirmasi pemilik." },
+  { title:"Remotion Video — Programmatic Video", role:"Creative Developer", cat:"Kreatif & 3D", img:null, badge:"draft",
+    desc:"Video yang dibuat secara programatik memakai Remotion (React).",
+    tech:["React","Remotion","TypeScript"], status:"Perlu konfirmasi source",
+    note:"Folder proyek kosong di lokal. Status menunggu konfirmasi pemilik." }
+];
+
+const CERTS = [];
+const AWARDS = [];
+const badgeLabel = { official:"Resmi", local:"Lokal", draft:"Draft" };
+
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$("#year").textContent = new Date().getFullYear();
+$("#countProjects").textContent = PROJECTS.length;
+$("#countCerts").textContent = CERTS.length;
+$("#countAwards").textContent = AWARDS.length;
+
+/* ============================================================
+   CAROUSEL & TAB BAR
+   ============================================================ */
+const carousel = $("#carousel");
+const carEmpty = $("#carEmpty");
+const detailTitle = $("#detailTitle");
+const detailSub = $("#detailSub");
+const tabMeta = {
+  projects:{ title:"Projects", sub:"Semua proyek yang sudah dibuat dan diverifikasi.", data:PROJECTS },
+  certs:{ title:"Certificates", sub:"Belum ada sertifikat yang bisa diverifikasi.", data:CERTS },
+  awards:{ title:"Awards", sub:"Belum ada penghargaan yang bisa diverifikasi.", data:AWARDS }
+};
+
+function cardHTML(p, i){
+  const tag = `<span class="tag ${p.badge}">${badgeLabel[p.badge] || "Proyek"}</span>`;
+  const media = p.img
+    ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;ph&quot;>Foto tidak tersedia</div>'">`
+    : `<div class="ph">${esc(p.cat)}</div>`;
+  return `
+  <article class="p-card" role="listitem">
+    <div class="p-thumb">${media}${tag}</div>
+    <div class="p-body">
+      <h4>${esc(p.title)}</h4>
+      <p class="p-role">${esc(p.role)}</p>
+      <p class="p-desc">${esc(p.desc)}</p>
+      <button class="p-more" data-project="${i}" aria-label="Detail ${esc(p.title)}">
+        Details
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </article>`;
+}
+
+function renderTab(key){
+  const meta = tabMeta[key];
+  $$(".seg-bar button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === key)));
+  detailTitle.textContent = meta.title;
+  detailSub.textContent = meta.sub;
+  carousel.innerHTML = meta.data.map(cardHTML).join("");
+  const empty = meta.data.length === 0;
+  carEmpty.hidden = !empty;
+  carousel.hidden = empty;
+  if (empty) carEmpty.textContent = meta.sub + " Daftar ini sengaja dibiarkan kosong daripada menampilkan data palsu.";
+  carousel.scrollLeft = 0;
+}
+
+$$(".seg-bar button").forEach(btn => btn.addEventListener("click", () => renderTab(btn.dataset.tab)));
+$$("[data-open]").forEach(btn => btn.addEventListener("click", () => {
+  renderTab(btn.dataset.open);
+  const target = $("#detail");
+  if (target && typeof target.scrollIntoView === "function") {
+    target.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+}));
+
+$("#carPrev").addEventListener("click", () => { carousel.scrollBy({ left: -340, behavior:"smooth" }); });
+$("#carNext").addEventListener("click", () => { carousel.scrollBy({ left: 340, behavior:"smooth" }); });
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+const modal = $("#modal");
+const modalInner = $("#modalInner");
+let lastFocus = null;
+
+function openProject(i){
+  const p = PROJECTS[i];
+  if (!p) return;
+  const media = p.img
+    ? `<div class="modal-media"><img src="${esc(p.img)}" alt="${esc(p.title)}" onerror="this.parentElement.innerHTML='<div class=&quot;ph&quot;>Foto tidak tersedia</div>'"></div>`
+    : `<div class="modal-media"><div class="ph">${esc(p.cat)}</div></div>`;
+  modalInner.innerHTML = `
+    ${media}
+    <div class="modal-content">
+      <span class="modal-cat">${esc(p.cat)} · ${esc(badgeLabel[p.badge] || "")}</span>
+      <h3 id="modalTitle">${esc(p.title)}</h3>
+      <p class="modal-role">${esc(p.role)}</p>
+      <span class="modal-status">${esc(p.status)}</span>
+      <div class="modal-block"><h4>Deskripsi</h4><p>${esc(p.desc)}</p></div>
+      <div class="modal-block"><h4>Teknologi</h4><div class="chips">${p.tech.map(t => `<span>${esc(t)}</span>`).join("")}</div></div>
+      <div class="modal-block"><h4>Catatan</h4><p>${esc(p.note)}</p></div>
+    </div>`;
+  lastFocus = document.activeElement;
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  $("#modalClose").focus();
+}
+
+function closeModal(){
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+$("#modalClose").addEventListener("click", closeModal);
+$(".modal-backdrop").addEventListener("click", closeModal);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+  if (e.key === "Tab" && modal.classList.contains("open")) {
+    const f = $$("button, [href], input, textarea, [tabindex]:not([tabindex='-1'])", modal).filter(el => el.offsetParent !== null || el === $("#modalClose"));
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+document.addEventListener("click", e => {
+  const btn = e.target.closest("[data-project]");
+  if (btn) openProject(Number(btn.dataset.project));
+});
+
+renderTab("projects");
+</script>
+
+<script>
+/* ============================================================
+   NAV ADAPTIF + MASKOT + PROGRESS + PORTOFOLIO ZOOM
+   ============================================================ */
+const progress = $("#progress");
+const mainNav = $("#mainNav");
+const navMascot = $("#navMascot");
+const navLinks = $$("#navLinks a");
+const navTrackTargets = [
+  { id:"home", link:"home" },
+  { id:"about", link:"about" },
+  { id:"journey", link:"about" },
+  { id:"skill", link:"about" },
+  { id:"work", link:"work" },
+  { id:"detail", link:"work" },
+  { id:"gallery", link:"work" },
+  { id:"contact", link:"contact" }
+];
+const detailEl = $("#detail");
+const zoomStage = $("#zoomStage");
+const zoomWord = $("#zoomWord");
+const zoomVeil = $("#zoomVeil");
+const zoomGlow = $("#zoomGlow");
+const zoomCaption = $("#zoomCaption");
+const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function positionMascot(){
+  const active = $("#navLinks a.active");
+  if (!active || !mainNav || !navMascot) return;
+  const nr = mainNav.getBoundingClientRect();
+  const ar = active.getBoundingClientRect();
+  if (!nr.width || !ar.width) return;
+  const x = (ar.left - nr.left) + (ar.width / 2) - (navMascot.offsetWidth / 2);
+  mainNav.style.setProperty("--mx-pos", Math.max(8, x).toFixed(1) + "px");
+}
+
+function updateScrollUI(){
+  const h = document.documentElement;
+  const scrollY = window.scrollY || h.scrollTop || 0;
+  const max = h.scrollHeight - h.clientHeight;
+  progress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+
+  const y = scrollY + 150;
+  let activeLink = "home";
+  navTrackTargets.forEach(item => {
+    const el = document.getElementById(item.id);
+    if (el && el.offsetTop <= y) activeLink = item.link;
+  });
+
+  let changed = false;
+  navLinks.forEach(a => {
+    const match = a.getAttribute("href").slice(1) === activeLink;
+    if (a.classList.contains("active") !== match) changed = true;
+    a.classList.toggle("active", match);
+  });
+  if (changed) positionMascot();
+
+  /* ===== Layar transisi PORTOFOLIO: gelap -> terang, tanpa sambungan ===== */
+  let zoomP = -1;
+  if (zoomStage) {
+    const r = zoomStage.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    if (r.bottom <= 0) zoomP = 1;
+    else if (r.top >= vh) zoomP = 0;
+    else {
+      const dist = Math.max(1, r.height - vh);
+      zoomP = Math.max(0, Math.min(1, -r.top / dist));
+    }
+    if (!reduceMotion && zoomWord) {
+      const ease = t => t * t * (3 - 2 * t);
+      const grow = ease(Math.min(1, zoomP / 0.78));           /* 0..1 */
+      const wordS = 1 + grow * 6.4;                            /* 1 -> 7.4 */
+      const wordO = zoomP <= 0.70 ? 1 : Math.max(0, 1 - (zoomP - 0.70) / 0.22);
+      const veil = ease(Math.max(0, Math.min(1, (zoomP - 0.46) / 0.42))); /* putih naik 0.46..0.88 */
+      const capO = Math.max(0, 1 - zoomP / 0.20);
+      const glowO = Math.max(0, 0.9 - veil * 1.05);
+      zoomWord.style.setProperty("--zoom-s", wordS.toFixed(3));
+      zoomWord.style.setProperty("--zoom-o", wordO.toFixed(3));
+      if (zoomVeil) zoomVeil.style.setProperty("--veil-o", veil.toFixed(3));
+      if (zoomGlow) zoomGlow.style.setProperty("--glow-o", glowO.toFixed(3));
+      if (zoomCaption) zoomCaption.style.setProperty("--cap-o", capO.toFixed(3));
+    }
+  }
+
+  /* Nav: ikut terang persis saat tirai putih sudah menutup */
+  if (detailEl && mainNav) {
+    const onLight = zoomP >= 0.55 || scrollY + 64 >= detailEl.offsetTop;
+    mainNav.classList.toggle("on-light", onLight);
+  }
+}
+
+let scrollRaf = false;
+window.addEventListener("scroll", () => {
+  if (scrollRaf) return;
+  scrollRaf = true;
+  requestAnimationFrame(() => { updateScrollUI(); scrollRaf = false; });
+}, { passive:true });
+window.addEventListener("resize", () => requestAnimationFrame(positionMascot), { passive:true });
+updateScrollUI();
+requestAnimationFrame(positionMascot);
+
+/* ============================================================
+   REVEAL + BLOOM GALERI + TIMELINE ACTIVE + FOLDER PEEK
+   ============================================================ */
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js-anim");
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold:.1, rootMargin:"0px 0px -4% 0px" });
+  $$(".reveal").forEach(el => io.observe(el));
+  setTimeout(() => $$(".reveal:not(.in)").forEach(el => el.classList.add("in")), 1400);
+
+  const pGrid = $("#polaroidGrid");
+  if (pGrid) {
+    const pIo = new IntersectionObserver(es => {
+      es.forEach(en => { if (en.isIntersecting) { pGrid.classList.add("bloom"); pIo.disconnect(); } });
+    }, { threshold:.15 });
+    pIo.observe(pGrid);
+    setTimeout(() => pGrid.classList.add("bloom"), 1800);
+  }
+
+  const jItems = $$(".j-item");
+  if (jItems.length) {
+    const jIo = new IntersectionObserver(es => {
+      es.forEach(en => {
+        if (en.isIntersecting) {
+          const list = en.target.closest(".j-list");
+          if (list) $$(".j-item", list).forEach(x => x.classList.remove("is-active"));
+          en.target.classList.add("is-active");
+        }
+      });
+    }, { threshold:.55, rootMargin:"-15% 0px -25% 0px" });
+    jItems.forEach(item => jIo.observe(item));
+  }
+
+  const fine = window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const fIo = new IntersectionObserver(es => {
+    es.forEach(en => {
+      if (!en.isIntersecting) return;
+      if (!fine && !reduceMotion) {
+        en.target.classList.add("peek");
+        setTimeout(() => en.target.classList.remove("peek"), 1100);
+      }
+      fIo.unobserve(en.target);
+    });
+  }, { threshold:.45 });
+  $$(".folder").forEach(f => fIo.observe(f));
+} else {
+  const pGrid = $("#polaroidGrid");
+  if (pGrid) pGrid.classList.add("bloom");
+}
+
+/* ============================================================
+   ABOUT PORTRAIT DUOTONE/BLUEPRINT REVEAL (Aset Foto Asli)
+   ============================================================ */
+(function initPortraitReveal(){
+  const box = $("#aboutPortrait");
+  if (!box || reduceMotion) return;
+  const setPos = (x, y) => {
+    const r = box.getBoundingClientRect();
+    box.style.setProperty("--ax", (x - r.left).toFixed(1) + "px");
+    box.style.setProperty("--ay", (y - r.top).toFixed(1) + "px");
+  };
+  box.addEventListener("pointermove", e => {
+    if (e.pointerType === "mouse") {
+      setPos(e.clientX, e.clientY);
+      box.classList.add("reveal-active");
+    }
+  }, { passive:true });
+  box.addEventListener("pointerleave", e => {
+    if (e.pointerType === "mouse") box.classList.remove("reveal-active");
+  });
+  box.addEventListener("click", e => {
+    setPos(e.clientX || (box.getBoundingClientRect().left + box.offsetWidth / 2),
+           e.clientY || (box.getBoundingClientRect().top + box.offsetHeight / 2));
+    box.classList.toggle("reveal-active");
+  });
+})();
+
+/* ============================================================
+   KOMENTAR DEMO (localStorage + Preview Foto Lokal Opsional)
+   ============================================================ */
+const seed = [
+  { name:"Rina", text:"Desainnya rapi, suka bagian portfolio-nya.", time:"2 hari lalu", avatar:null },
+  { name:"Bagas", text:"Proyek IoT-nya keren, lanjutkan!", time:"5 hari lalu", avatar:null },
+  { name:"Sinta", text:"Semoga makin banyak proyek nyata.", time:"1 minggu lalu", avatar:null }
+];
+let comments = seed.slice();
+try {
+  const saved = JSON.parse(localStorage.getItem("luxky-comments-demo") || "null");
+  if (Array.isArray(saved) && saved.length) comments = saved;
+} catch (e) {}
+
+const cmAvatar = $("#cmAvatar");
+const cmPreview = $("#cmPreview");
+const cmFileName = $("#cmFileName");
+let pendingAvatarData = null;
+
+if (cmAvatar) {
+  cmAvatar.addEventListener("change", () => {
+    const file = cmAvatar.files && cmAvatar.files[0];
+    if (!file) {
+      pendingAvatarData = null;
+      cmPreview.classList.remove("show");
+      cmFileName.textContent = "Hanya preview lokal (maks. ~2MB)";
+      return;
+    }
+    if (!file.type.startsWith("image/") || file.size > 2 * 1024 * 1024) {
+      pendingAvatarData = null;
+      cmPreview.classList.remove("show");
+      cmFileName.textContent = "Pilih file gambar di bawah 2MB.";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      pendingAvatarData = typeof reader.result === "string" ? reader.result : null;
+      if (pendingAvatarData) {
+        cmPreview.src = pendingAvatarData;
+        cmPreview.classList.add("show");
+        cmFileName.textContent = file.name + " (preview lokal)";
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+const commentList = $("#commentList");
+const commentCount = $("#commentCount");
+function renderComments(){
+  commentCount.textContent = comments.length;
+  commentList.innerHTML = comments.map(c => {
+    const av = c.avatar && c.avatar.startsWith("data:image/")
+      ? `<img src="${esc(c.avatar)}" alt="${esc(c.name)}">`
+      : esc((c.name || "?").trim().charAt(0).toUpperCase());
+    return `
+    <div class="comment-item">
+      <div class="comment-head">
+        <span class="comment-av">${av}</span>
+        <span class="comment-name">${esc(c.name)}</span>
+        <span class="comment-time">${esc(c.time || "baru")}</span>
+      </div>
+      <p class="comment-text">${esc(c.text)}</p>
+    </div>`;
+  }).join("");
+}
+renderComments();
+
+$("#commentForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#cmName").value.trim();
+  const text = $("#cmText").value.trim();
+  if (!name || !text) return;
+  comments.unshift({ name, text, time:"baru saja", avatar:pendingAvatarData });
+  try { localStorage.setItem("luxky-comments-demo", JSON.stringify(comments)); } catch (e) {}
+  $("#cmName").value = "";
+  $("#cmText").value = "";
+  if (cmAvatar) cmAvatar.value = "";
+  pendingAvatarData = null;
+  if (cmPreview) cmPreview.classList.remove("show");
+  if (cmFileName) cmFileName.textContent = "Hanya preview lokal (maks. ~2MB)";
+  renderComments();
+});
+
+/* ============================================================
+   FORM KONTAK — buka WhatsApp, TIDAK mengaku terkirim ke server
+   ============================================================ */
+$("#contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#cfName").value.trim();
+  const email = $("#cfEmail").value.trim();
+  const msg = $("#cfMsg").value.trim();
+  if (!name || !email || !msg) {
+    const first = !name ? $("#cfName") : (!$("#cfEmail").checkValidity() || !email ? $("#cfEmail") : $("#cfMsg"));
+    first.focus();
+    return;
+  }
+  const text = `Halo Luky, saya ${name} (${email}).%0A%0A${msg}`;
+  window.open(`https://wa.me/6285755970913?text=${encodeURI(text).replace(/%250A/g, "%0A")}`, "_blank", "noopener");
+});
+</script>
+</body>
+</html>

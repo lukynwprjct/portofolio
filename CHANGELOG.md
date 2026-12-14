@@ -1,0 +1,56 @@
+# Changelog
+
+Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/), versi mengikuti
+[SemVer](https://semver.org/lang/id/).
+
+## [8.0.1] — 2026-12-14
+
+Rilis perbaikan. Tidak ada perubahan desain.
+
+### Fixed
+- **Layar navy kosong setelah film pembuka.** Aturan CSS hero v7 `#home{display:flex;
+  overflow:clip}` ikut menempel ke pembungkus film yang memakai `id="home"`. `overflow:clip`
+  pada leluhur mematikan `position:sticky` pada frame film, sehingga setelah satu layar
+  scroll tersisa ±2 layar navy kosong. Aturan sekarang dibatasi ke `#home.hero` (hero v7
+  lama) dan `.film-hero` diberi `display:block; overflow:visible`.
+- `?film=1` tetap memakai komponen 21st.dev utuh, tidak terpengaruh perubahan di atas.
+
+### Added
+- `ErrorBoundary` di akar aplikasi: satu error render tidak lagi membuat halaman blank,
+  melainkan menampilkan pesan, tombol muat ulang, dan tautan WhatsApp.
+- Meta `og:*`, `twitter:card`, dan `author` untuk pratinjau tautan.
+- `CHANGELOG.md` dan penanda versi di `package.json` / README.
+
+### Changed
+- `<html lang="en">` → `lang="id"` (isi portofolio berbahasa Indonesia).
+- Aset yang tidak pernah dirujuk dihapus: `hero-landscape.jpg` (200 KB),
+  `portrait-about.webp` (52 KB), `public/icons.svg` (8 KB).
+
+## [8.0.0] — 2026-12-14
+
+Migrasi desain v7 ke aplikasi React. v7 tetap menjadi sumber kebenaran desain.
+
+### Added
+- React 19 + Vite 8 + TypeScript 5.9 + Tailwind v4 (impor `theme.css` + `utilities.css`
+  tanpa preflight, agar reset v7 tidak tertimpa).
+- Seluruh bagian v7 sebagai komponen: Nav, Hero film, About, Journey, Skill, Work,
+  Transition (tirai PORTOFOLIO), Detail (tab + carousel + 15 kartu), Gallery, Contact,
+  Footer, Modal.
+- Film pembuka memakai `stone-house-scroll-hero` dari 21st.dev dengan prop baru
+  `mode="backdrop"`: kamera dan grain dipakai, semua teks fiktif ("Stone House",
+  "Morne Clair", "Made for the heat") tidak dirender sama sekali.
+- Route `?film=1` untuk demo 21st.dev apa adanya.
+- Data asli dipindah ke `src/portfolio/data.ts`: 15 proyek, `CERTS = []`, `AWARDS = []`.
+- Gambar diimpor lewat bundler (`src/portfolio/assets.ts`) supaya tetap benar saat
+  dibuka dari subfolder maupun GitHub Pages.
+- Komentar demo tersimpan di `localStorage`, form kontak membuka WhatsApp, modal dengan
+  focus trap dan Esc.
+
+### Kept
+- `portofolio-luky-v2.html`, `portofolio-interaktif.html`, `portofolio-luky-v7.html`, dan
+  `portofolio-luky-v7-standalone.html` tidak diubah.
+
+## [7.0.0] — 2026-12-13
+
+Versi HTML tunggal: desain lengkap dengan tirai PORTOFOLIO gelap→terang, 15 proyek,
+galeri polaroid, dan komentar demo. Menjadi acuan desain untuk v8.
