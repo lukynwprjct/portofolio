@@ -3,6 +3,14 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/), versi mengikuti
 [SemVer](https://semver.org/lang/id/).
 
+## [8.0.2] — 2026-12-14
+
+### Fixed
+- **Film pembuka tidak full-bleed di HP.** Aturan v7 `section{padding:96px 22px}`
+  (dan versi mobile `section{padding:72px 16px}`) ikut mengenai `<section class="stone-house">`,
+  sehingga film menyusut 22px kiri-kanan dan turun 96px dari atas — terlihat seperti kartu.
+  Padding sekarang dibatasi ke `main > section`, jadi film pembuka dan demo `?film=1` selebar layar.
+
 ## [8.0.1] — 2026-12-14
 
 Rilis perbaikan. Tidak ada perubahan desain.

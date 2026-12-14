@@ -96,7 +96,11 @@
   .btn-full{width:100%}
 
   /* ===== SECTION BASE ===== */
-  section{position:relative;padding:96px 22px}
+  /* Padding section hanya untuk section milik halaman portofolio. Film
+     pembuka juga sebuah <section>, dan aturan global ini pernah membuatnya
+     menyusut 22px kiri-kanan + 96px atas (terlihat seperti kartu, bukan
+     full-bleed). main > section membiarkan film dan demo ?film=1 utuh. */
+  main > section{position:relative;padding:96px 22px}
   .container{width:100%;max-width:var(--max);margin:0 auto;position:relative;z-index:1}
   .about3>*,.journey>*,.bento-grid>*,.skill-grid>*,.p-card,.t-item,.comment-item,.modal-box{min-width:0;overflow-wrap:anywhere}
   .band-dark{background:var(--navy);color:var(--ink)}
@@ -594,7 +598,7 @@
     .polaroid:nth-child(even){--pr:2.2deg;--py:4px}
   }
   @media(max-width:600px){
-    section{padding:72px 16px}
+    main > section{padding:72px 16px}
     .nav-links a{padding:0 9px;font-size:.72rem}
     .nav-mascot{width:20px;height:20px;top:-19px}
     .nav-mascot::after{width:6px;height:6px;bottom:-4px}

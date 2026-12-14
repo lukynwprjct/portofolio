@@ -8,7 +8,8 @@ galeri, komentar demo, WhatsApp, dan tirai PORTOFOLIO.
 
 | Versi | Isi |
 | --- | --- |
-| **8.0.1** (ini) | Perbaikan layar kosong pada film pembuka, ErrorBoundary, meta OG |
+| **8.0.2** (ini) | Film pembuka full-bleed (padding `section` v7 tidak bocor lagi) |
+| 8.0.1 | Perbaikan layar kosong pada film pembuka, ErrorBoundary, meta OG |
 | 8.0.0 | Migrasi v7 → React + film pembuka mode backdrop |
 | 7.0.0 | Versi HTML tunggal (sumber desain) |
 
